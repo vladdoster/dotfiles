@@ -5,7 +5,4 @@
 
 emulate -L zsh
 
-# fn reads this so its usage and errors name F when F was the command typed
-local _fn_command=$0
-
 fn "$@"

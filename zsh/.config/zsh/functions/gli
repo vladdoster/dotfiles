@@ -8,7 +8,7 @@ emulate -L zsh
 setopt extendedglob
 
 # fzf child shells have no autoloads. They run this file as a script to reach the :: helpers.
-local self=${functions_source[$0]:-$0}
+local script=${functions_source[$0]:-$0}
 
 case $1 in
   (::list)
@@ -40,7 +40,7 @@ case $1 in
     print -r -- $sig >| $dir/sig
     # a cursor on the top row follows the new top row. The load binding moves it after the reload.
     (( index == 0 )) && : >| $dir/follow
-    print -r -- "reload-sync(zsh -f ${(q)self} ::list ${(q)dir})"
+    print -r -- "reload-sync(zsh -f ${(q)script} ::list ${(q)dir})"
     return ;;
 esac
 
@@ -68,5 +68,5 @@ $0 ::list $dir |
       --preview-window 'right,50%,border-left,<80(down,60%,border-top)' \
       --bind '?:toggle-preview' \
       --bind "enter:execute(test -n {2} && $pager git show --stat -p {2})" \
-      --bind "every(2):bg-transform:zsh -f ${(q)self} ::poll ${(q)dir} {n}" \
+      --bind "every(2):bg-transform:zsh -f ${(q)script} ::poll ${(q)dir} {n}" \
       --bind "load:transform:rm ${(q)dir}/follow 2>/dev/null && echo first"
