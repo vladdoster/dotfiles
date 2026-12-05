@@ -19,7 +19,7 @@
 
 builtin emulate -L zsh -o EXTENDED_GLOB
 
-local -a flag_debug flag_help flag_dry opt_only
+local -a opt_debug opt_help opt_dry_run opt_only
 local -a sections=(
   dock hotcorners dockitems menubar datetime tiling wallpaper appearance sound
   keyboard text cursor pointer
@@ -43,9 +43,9 @@ local -a usage=(
 
 zmodload zsh/zutil || return 1
 builtin zparseopts -D -E -F -K -- \
-  {d,-debug}=flag_debug \
-  {h,-help}=flag_help \
-  {n,-dry-run}=flag_dry \
+  {d,-debug}=opt_debug \
+  {h,-help}=opt_help \
+  {n,-dry-run}=opt_dry_run \
   {o,-only}+:=opt_only || return 1
 
 # -F rejects unknown options but leaves operands in $@, so without this a slip like
@@ -58,17 +58,17 @@ fi
 
 # "${(@)usage}" rather than $usage: an unquoted array drops its empty elements, which
 # would collapse the blank lines separating the usage sections.
-(( $#flag_help )) && {
+(( $#opt_help )) && {
   builtin print -l -- "${(@)usage}"
   return 0
 }
-(( $#flag_debug )) && setopt xtrace
+(( $#opt_debug )) && setopt xtrace
 
 # Empty array expands to nothing, so $run disappears on a real run and turns every
 # mutating line into an echo of itself under --dry-run. Avoids defining helper functions,
 # which would leak into the global namespace once this autoloaded function returns.
 local -a run=()
-(( $#flag_dry )) && run=(builtin print -r --)
+(( $#opt_dry_run )) && run=(builtin print -r --)
 
 # A missing tool or unwritable file should not abort the remaining sections, but the
 # function must still exit non-zero so a Makefile or launchd caller sees the failure.
@@ -129,7 +129,7 @@ BYHOST=${HOME}/Library/Preferences/ByHost/.GlobalPreferences.${HOST_UUID}.plist
 # Ask for the administrator password upfront, but only when a selected section needs it.
 if (( ${+do_section[sound]} || ${+do_section[privacy]} || ${+do_section[appearance]} \
   || ${+do_section[update]} || ${+do_section[touchid]} || ${+do_section[datetime]} )); then
-  (( $#flag_dry )) || sudo -v
+  (( $#opt_dry_run )) || sudo -v
 fi
 
 ###############################################################################
@@ -173,7 +173,7 @@ if (( ${+do_section[touchid]} )); then
       (( want_reattach )) && pam_lines+=("auth       optional       ${pam_reattach}")
       pam_lines+=("auth       sufficient     pam_tid.so")
       # A pipeline cannot take the $run prefix, so --dry-run is handled explicitly.
-      if (( $#flag_dry )); then
+      if (( $#opt_dry_run )); then
         builtin print -r -- "write ${pam_local}:"
         builtin print -l -- "${(@)pam_lines/#/  }"
       else
@@ -293,7 +293,7 @@ if (( ${+do_section[dockitems]} )); then
     (( failures++ ))
   elif [[ -n ${profile_name} ]]; then
     # Handled outside $run so --dry-run does not dump the entire 320-line plist.
-    if (( $#flag_dry )); then
+    if (( $#opt_dry_run )); then
       builtin print -r -- \
         "defaults write com.apple.Terminal 'Window Settings' -dict-add '${profile_name}' <${term_profile}>"
     else
@@ -366,7 +366,7 @@ if (( ${+do_section[wallpaper]} )); then
   log::info "wallpaper"
   local wp_store="${HOME}/Library/Application Support/com.apple.wallpaper/Store"
   local wp_index="${wp_store}/Index.plist"
-  if (( $#flag_dry )); then
+  if (( $#opt_dry_run )); then
     builtin print -r -- "killall WallpaperAgent; write solid-black ${wp_index}"
   else
     # WallpaperAgent holds this file open and flushes its own state on SIGTERM, which
@@ -579,7 +579,7 @@ if (( ${+do_section[cursor]} )); then
   done
   # Without this the custom colors are ignored
   $run defaults write com.apple.universalaccess cursorIsCustomized -bool true
-  (( $#flag_dry )) || killall cfprefsd 2> /dev/null || true
+  (( $#opt_dry_run )) || killall cfprefsd 2> /dev/null || true
 fi
 
 ###############################################################################
@@ -821,7 +821,7 @@ if ((${+do_section[dockitems]} || ${+do_section[misc]})); then
   fi
 fi
 restart_apps+=(cfprefsd)
-if (( $#flag_dry )); then
+if (( $#opt_dry_run )); then
   builtin print -r -- "killall ${restart_apps}"
 else
   local app

@@ -247,12 +247,12 @@ dkr::sandbox_usage() {
 }
 
 dkr::sandbox() {
-  local -a help
+  local -a opt_help
   local -a opt_platform=(arm64) opt_distro=(debian)
   zmodload zsh/zutil || return 1
   # -E also reads options typed after the subcommand
-  zparseopts -D -E -F -K -- {h,-help}=help {d,-distro}:=opt_distro {p,-platform}:=opt_platform || return 1
-  if (( $#help )); then
+  zparseopts -D -E -F -K -- {h,-help}=opt_help {d,-distro}:=opt_distro {p,-platform}:=opt_platform || return 1
+  if (( $#opt_help )); then
     dkr::sandbox_usage
     return 0
   fi
@@ -340,15 +340,15 @@ setopt extendedglob
 {
   zmodload zsh/zutil || return 1
 
-  local -a help version
-  builtin zparseopts -D -F -K -- {h,-help}=help {v,-version}=version || return 1
+  local -a opt_help opt_version
+  builtin zparseopts -D -F -K -- {h,-help}=opt_help {v,-version}=opt_version || return 1
 
-  if (( $#help )); then
+  if (( $#opt_help )); then
     dkr::usage
     return 0
   fi
 
-  if (( $#version )); then
+  if (( $#opt_version )); then
     dkr::version
     return 0
   fi

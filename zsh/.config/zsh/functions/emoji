@@ -7,11 +7,11 @@ emulate -L zsh
 setopt extendedglob
 zmodload zsh/zutil || return 1
 
-local -a flag_copy flag_help flag_print
+local -a opt_copy opt_help opt_print
 zparseopts -D -E -F -K -- \
-  {c,-copy}=flag_copy \
-  {h,-help}=flag_help \
-  {p,-print}=flag_print \
+  {c,-copy}=opt_copy \
+  {h,-help}=opt_help \
+  {p,-print}=opt_print \
   || return 1
 
 local -A emojis=(
@@ -20,7 +20,7 @@ local -A emojis=(
   shrug '¯\_(ツ)_/¯'
 )
 
-if (( $#flag_help )); then
+if (( $#opt_help )); then
   print -r -- 'Usage:'
   print -r -- "  $0 <options> [${(kj:|:)emojis}]"
   print -r --
@@ -46,7 +46,7 @@ if (( ! $+emojis[$1] )); then
   return 1
 fi
 
-if (( $#flag_copy )); then
+if (( $#opt_copy )); then
   print -nr -- $emojis[$1] | pbcopy -pboard general || return 1
   print -r -- "$0: $1 copied to clipboard"
 else

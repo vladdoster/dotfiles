@@ -10,8 +10,8 @@ setopt extendedglob
 zmodload zsh/zutil || return 1
 zmodload -F zsh/files b:zf_chmod || return 1
 
-local -a opt_help arg_extension
-zparseopts -D -F -K -- {e,-extension}:=arg_extension {h,-help}=opt_help || return 1
+local -a opt_help opt_extension
+zparseopts -D -F -K -- {e,-extension}:=opt_extension {h,-help}=opt_help || return 1
 
 if (( $#opt_help )); then
   print -r -- "Usage: $0 [-h|--help]"
@@ -25,7 +25,7 @@ if (( ! $# )); then
 fi
 
 # zparseopts keeps the = of --extension=EXT in the value
-local ext=${arg_extension[-1]#=}
+local ext=${opt_extension[-1]#=}
 
 if [[ -z $ext ]]; then
   log::error "$0 requires an extension: -e <extension>"
