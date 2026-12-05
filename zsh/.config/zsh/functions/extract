@@ -11,11 +11,10 @@ setopt extendedglob pipefail
 integer remove=0
 
 if [[ $1 == (-h|--help) ]]; then
-  print -r -- "Usage: $0 [-r|--remove] [file ...]"
-  print -r --
+  print -r -- "Usage: $0 [-h|--help] [-r|--remove] <file ...>"
   print -r -- 'Options:'
-  print -r -- '    -h, --help   : Show this message.'
-  print -r -- '    -r, --remove : Remove archive.'
+  print -r -- '  -h, --help         show list of command-line options'
+  print -r -- '  -r, --remove       remove each archive after extracting it'
   return 0
 fi
 

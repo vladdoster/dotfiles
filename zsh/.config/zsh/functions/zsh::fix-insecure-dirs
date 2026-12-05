@@ -10,7 +10,7 @@ builtin emulate -L zsh
 
 local -a opt_debug opt_help
 local -a usage=(
-  "zsh::fix-insecure-dirs [-d|--debug] [-h|--help]"
+  "Usage: $0 [-d|--debug] [-h|--help]"
   ""
   "Remove group-write and other-write permission from the directories compaudit reports as insecure."
   ""
@@ -24,7 +24,7 @@ zmodload zsh/zutil || return 1
 autoload -Uz compaudit
 builtin zparseopts -D -E -F -K -- {d,-debug}=opt_debug {h,-help}=opt_help || return 1
 
-(( $#opt_help )) && { builtin print -l -- $usage; return 0; }
+(( $#opt_help )) && { builtin print -rl -- $usage; return 0; }
 (( $#opt_debug )) && setopt xtrace
 
 local -a insecure=(${(f)"$(compaudit)"})

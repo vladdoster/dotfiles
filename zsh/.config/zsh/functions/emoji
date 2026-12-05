@@ -21,13 +21,11 @@ local -A emojis=(
 )
 
 if (( $#opt_help )); then
-  print -r -- 'Usage:'
-  print -r -- "  $0 <options> [${(kj:|:)emojis}]"
-  print -r --
+  print -r -- "Usage: $0 [options] <${(kj:|:)emojis}>"
   print -r -- 'Options:'
-  print -r -- '  -c, --copy    Copy the emoji to the clipboard'
-  print -r -- '  -h, --help    Show this help message'
-  print -r -- '  -p, --print   Print the emoji (default)'
+  print -r -- '  -c, --copy         copy the emoji to the clipboard'
+  print -r -- '  -h, --help         show list of command-line options'
+  print -r -- '  -p, --print        print the emoji (default)'
   return 0
 fi
 

@@ -20,9 +20,12 @@ zparseopts -D -F -K -- \
   || return 1
 
 if (( $#opt_help )); then
-  print -rC1 -- \
-    "$0 [-h|--help]" \
-    "$0 [-f|--file <dockerfile>] [-t|--tag <tag>] [-v|--verbose]"
+  print -r -- "Usage: $0 [options]"
+  print -r -- 'Options:'
+  print -r -- '  -f, --file FILE    build the image from FILE instead of offering Ubuntu'
+  print -r -- '  -h, --help         show list of command-line options'
+  print -r -- '  -t, --tag TAG      image and container name (default: dev-sandbox)'
+  print -r -- '  -v, --verbose      show plain docker build output'
   return 0
 fi
 

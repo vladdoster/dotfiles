@@ -14,9 +14,9 @@ zparseopts -D -E -F -K -- {d,-debug}=opt_debug {h,-help}=opt_help {t,-trace}=opt
 if (( $#opt_help )); then
     print -r -- "Usage: $0 [options]"
     print -r -- 'Options:'
-    print -r -- '  -d, --debug       enables debug mode'
-    print -r -- '  -h, --help        show list of command-line options'
-    print -r -- '  -t, --trace       autoload functions with tracing'
+    print -r -- '  -d, --debug        turn on execution tracing'
+    print -r -- '  -h, --help         show list of command-line options'
+    print -r -- '  -t, --trace        autoload functions with tracing'
     return 0
 fi
 

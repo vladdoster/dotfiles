@@ -10,7 +10,7 @@ builtin emulate -L zsh -o EXTENDED_GLOB
 
 local -a _o2a_help
 local -a _o2a_usage=(
-  "output-to-array [-h|--help] [array-name]"
+  "Usage: $0 [-h|--help] [array-name]"
   ""
   "Read stdin and split it on newlines into the named array (default: lines)."
   "Example: print -l -- /etc/hosts | output-to-array hosts && print -l -- \$hosts"

@@ -27,7 +27,7 @@ local -a sections=(
   touchid privacy screenlock update misc
 )
 local -a usage=(
-  "bootstrap-macos [-d|--debug] [-h|--help] [-n|--dry-run] [-o|--only <section>[,<section>...]]"
+  "Usage: $0 [-d|--debug] [-h|--help] [-n|--dry-run] [-o|--only <section>[,<section>...]]"
   ""
   "Apply this machine's macOS system preferences."
   ""
