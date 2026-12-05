@@ -7,28 +7,33 @@ builtin emulate -L zsh -o EXTENDED_GLOB
 
 zmodload zsh/zutil || return 1
 
-private -A opts
-zparseopts -D -F -A opts -- h -help n -no-zinit -debug -dry-run v -verbose || return 1
+local -a opt_debug opt_dry_run opt_help opt_no_zinit opt_verbose
+zparseopts -D -F -K -- \
+  {d,-debug}=opt_debug \
+  -dry-run=opt_dry_run \
+  {h,-help}=opt_help \
+  {n,-no-zinit}=opt_no_zinit \
+  {v,-verbose}=opt_verbose \
+  || return 1
 
-if (( $+opts[-h] || $+opts[--help] )); then
-    print -r -- 'usage: zsh::rld [-h|--help] [-n|--no-zinit] [--debug] [--dry-run] [-v|--verbose]
-
-Validate the Zsh dotfiles, then restart the shell.
-
-  -h, --help      print this help and return
-  -n, --no-zinit  restart without loading zinit
-      --debug     trace execution with xtrace
-      --dry-run   validate only, skip the restart
-  -v, --verbose   show validation output instead of discarding it'
+if (( $#opt_help )); then
+    print -r -- "Usage: $0 [options]"
+    print -r -- 'Validate the Zsh dotfiles, then restart the shell.'
+    print -r -- 'Options:'
+    print -r -- '  -d, --debug        turn on execution tracing'
+    print -r -- '      --dry-run      validate only, skip the restart'
+    print -r -- '  -h, --help         show list of command-line options'
+    print -r -- '  -n, --no-zinit     restart without loading zinit'
+    print -r -- '  -v, --verbose      show validation output instead of discarding it'
     return 0
 fi
 
-(( $+opts[--debug] )) && setopt xtrace
+(( $#opt_debug )) && setopt xtrace
 
 private skip= verbose= dry=
-(( $+opts[-n] || $+opts[--no-zinit] )) && skip=1
-(( $+opts[-v] || $+opts[--verbose] )) && verbose=1
-(( $+opts[--dry-run] )) && dry=1
+(( $#opt_no_zinit )) && skip=1
+(( $#opt_verbose )) && verbose=1
+(( $#opt_dry_run )) && dry=1
 
 log::info 'Validating dotfiles...'
 private msg=
