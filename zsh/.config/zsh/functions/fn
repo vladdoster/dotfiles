@@ -17,8 +17,9 @@ zparseopts -D -F -K -- \
   {x,-indent}:=opt_indent \
   || return 1
 
-# a delegating wrapper (F) sets this so messages name the command the user typed
-local self=${_fn_command:-$0}
+# F delegates here. Name F in messages when the user typed F.
+local self=$0
+[[ $funcstack[2] == F ]] && self=F
 
 if (( $#opt_help )); then
   print -r -- "Usage: $self [-h|--help] [-c|--copy] [-x|--indent N] [function ...]"
