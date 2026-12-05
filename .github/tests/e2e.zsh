@@ -14,11 +14,11 @@ setopt extended_glob pipe_fail
 source ${0:A:h}/report.zsh
 readonly title="End to end · curl one-liner on a fresh Linux account"
 zmodload zsh/zutil
-local -a opt_branch opt_ref flag_destroy
-zparseopts -D -E -F -- -branch:=opt_branch -ref:=opt_ref -destroy-homebrew=flag_destroy || exit 1
+local -a opt_branch opt_ref opt_destroy
+zparseopts -D -E -F -- -branch:=opt_branch -ref:=opt_ref -destroy-homebrew=opt_destroy || exit 1
 ((EUID == 0)) || abort $title "run as root"
 [[ $OSTYPE == linux* ]] || abort $title "Linux only"
-(($#flag_destroy)) || abort $title "pass --destroy-homebrew: this deletes /home/linuxbrew and recreates user dotfiles-e2e"
+(($#opt_destroy)) || abort $title "pass --destroy-homebrew: this deletes /home/linuxbrew and recreates user dotfiles-e2e"
 (($#opt_branch)) || abort $title "--branch is required"
 
 readonly branch=${opt_branch[-1]#=}
