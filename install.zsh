@@ -39,7 +39,7 @@ brew::env() {
 # The Makefile check is skipped under --dry-run so a fresh-machine preview can print the full
 # plan before any clone exists.
 delegate() {
-  if ((! $#flag_dry)) && [[ ! -f ${prefix}/Makefile ]]; then
+  if ((! $#opt_dry_run)) && [[ ! -f ${prefix}/Makefile ]]; then
     log::error "${1}: no Makefile at ${prefix}; run the clone section first"
     ((failures++))
     return 1
@@ -58,7 +58,7 @@ main() {
   autoload -Uz is-at-least
   is-at-least 5.8 || { log::error "zsh >= 5.8 required (zparseopts -F)"; return 1 }
 
-  local -a flag_debug flag_help flag_dry opt_branch opt_only opt_prefix
+  local -a opt_debug opt_help opt_dry_run opt_branch opt_only opt_prefix
   local -a sections=(clone brew bundle stow shell extras)
   local -a default_sections=(clone brew bundle stow)
   local -a usage=(
@@ -87,9 +87,9 @@ main() {
   zmodload zsh/zutil || return 1
   builtin zparseopts -D -E -F -K -- \
     {b,-branch}:=opt_branch \
-    {d,-debug}=flag_debug \
-    {h,-help}=flag_help \
-    {n,-dry-run}=flag_dry \
+    {d,-debug}=opt_debug \
+    {h,-help}=opt_help \
+    {n,-dry-run}=opt_dry_run \
     {o,-only}+:=opt_only \
     {p,-prefix}:=opt_prefix || return 1
 
@@ -103,14 +103,14 @@ main() {
 
   # "${(@)usage}" rather than $usage: an unquoted array drops its empty elements, which
   # would collapse the blank lines separating the usage sections.
-  (($#flag_help)) && {
+  (($#opt_help)) && {
     builtin print -l -- "${(@)usage}"
     return 0
   }
-  (($#flag_debug)) && setopt xtrace
+  (($#opt_debug)) && setopt xtrace
 
   local -a run=()
-  (($#flag_dry)) && run=(builtin print -r --)
+  (($#opt_dry_run)) && run=(builtin print -r --)
   local -i failures=0
 
   local prefix=${XDG_CONFIG_HOME:-${HOME}/.config}/dotfiles
@@ -170,7 +170,7 @@ main() {
     fi
     log::info "installing the Xcode Command Line Tools (a dialog will open)"
     $run xcode-select --install
-    if ((! $#flag_dry)); then
+    if ((! $#opt_dry_run)); then
       local -i waited=0
       until command xcode-select -p &> /dev/null; do
         command sleep 5
@@ -236,7 +236,7 @@ main() {
     brew::env || :
     if (($+commands[brew])); then
       log::info "homebrew already installed: ${commands[brew]}"
-    elif delegate brew brew-install && ((! $#flag_dry)); then
+    elif delegate brew brew-install && ((! $#opt_dry_run)); then
       brew::env || log::warn "homebrew installed but brew not found on PATH"
     fi
   fi
@@ -246,7 +246,7 @@ main() {
   ##############################################################################
   if ((${+do_section[bundle]})); then
     brew::env || :
-    if ((! $+commands[brew] && ! $#flag_dry)); then
+    if ((! $+commands[brew] && ! $#opt_dry_run)); then
       log::error "bundle: brew not on PATH; run the brew section first"
       ((failures++))
     else
@@ -266,7 +266,7 @@ main() {
   # shell                                                                      #
   ##############################################################################
   if ((${+do_section[shell]})); then
-    if [[ -n ${NONINTERACTIVE-} ]] && ((! $#flag_dry)); then
+    if [[ -n ${NONINTERACTIVE-} ]] && ((! $#opt_dry_run)); then
       log::error "shell: chsh needs an interactive sudo prompt"
       ((failures++))
     else
@@ -290,7 +290,7 @@ main() {
     log::error "${failures} step(s) failed; see the errors above"
     return 1
   fi
-  if (($#flag_dry)); then
+  if (($#opt_dry_run)); then
     log::info "dry run complete"
     return 0
   fi
