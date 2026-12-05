@@ -9,17 +9,17 @@
 emulate -L zsh
 zmodload zsh/zutil || return 1
 
-local -a help verbose file tag=(dev-sandbox)
+local -a opt_file opt_help opt_tag=(dev-sandbox) opt_verbose
 local docker_verbosity=auto
 
 zparseopts -D -F -K -- \
-  {h,-help}=help \
-  {v,-verbose}=verbose \
-  {f,-file}:=file \
-  {t,-tag}:=tag \
+  {h,-help}=opt_help \
+  {v,-verbose}=opt_verbose \
+  {f,-file}:=opt_file \
+  {t,-tag}:=opt_tag \
   || return 1
 
-if (( $#help )); then
+if (( $#opt_help )); then
   print -rC1 -- \
     "$0 [-h|--help]" \
     "$0 [-f|--file <dockerfile>] [-t|--tag <tag>] [-v|--verbose]"
@@ -28,10 +28,10 @@ fi
 
 (( $+commands[docker] )) || { log::error "$0: docker command not found"; return 1 }
 
-(( $#verbose )) && docker_verbosity=plain
+(( $#opt_verbose )) && docker_verbosity=plain
 
 # zparseopts keeps the = of --tag=NAME and --file=PATH in the value
-local -l container_tag=${tag[-1]#=}
+local -l container_tag=${opt_tag[-1]#=}
 
 # the image name comes last, so extra docker run arguments are placed before it
 local -a run_opts=(
@@ -42,10 +42,10 @@ local -a run_opts=(
   --tty
 )
 
-if (( $#file )); then
-  local dockerfile=${${file[-1]#=}:A}
+if (( $#opt_file )); then
+  local dockerfile=${${opt_file[-1]#=}:A}
   if [[ ! -f $dockerfile ]]; then
-    log::error "$0: no such file: ${file[-1]}"
+    log::error "$0: no such file: ${opt_file[-1]}"
     return 1
   fi
   log::info "Building ${container_tag} container"
@@ -56,7 +56,7 @@ if (( $#file )); then
     --platform linux/x86_64 \
     --progress=$docker_verbosity \
     --tag ${container_tag}:latest \
-    ${dockerfile:h} || { log::error "$0: failed to build ${file[-1]}"; return 1 }
+    ${dockerfile:h} || { log::error "$0: failed to build ${opt_file[-1]}"; return 1 }
   log::info "Starting shell in ${container_tag} container"
   command docker run $run_opts --user $USER --security-opt seccomp=unconfined ${container_tag}:latest
   return
