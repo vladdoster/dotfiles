@@ -260,7 +260,9 @@ dkr::sandbox() {
     dkr::sandbox_usage >&2
     return 1
   fi
-  if (( ! $+functions[dkr::sandbox_$1] )); then
+  # dispatch from a declared list, so the usage helper is not reachable as a command
+  local -a subcmds=(build run)
+  if (( ! ${subcmds[(Ie)$1]} )); then
     dkr::log-color red "Command '$1' can not be found."
     dkr::sandbox_usage >&2
     return 1
