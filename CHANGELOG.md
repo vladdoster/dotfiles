@@ -1,3 +1,19 @@
+# [4.75.0](https://github.com/vladdoster/dotfiles/compare/v4.74.0...v4.75.0) (2026-12-05)
+
+
+### Bug Fixes
+
+* **zsh:** move v dry run from -d to -n ([e5895db](https://github.com/vladdoster/dotfiles/commit/e5895db65bbd53b837c9f39299b7e4c2cfab8254))
+* **zsh:** print wezterm tab warning to stderr ([cf94f0c](https://github.com/vladdoster/dotfiles/commit/cf94f0c3fe2cdcbbe07103c19521a5c1a0c1f4de))
+* **zsh:** reject dkr sandbox usage as a command ([cdab547](https://github.com/vladdoster/dotfiles/commit/cdab547be5ad2a861b055c5484393d64924ac32d))
+* **zsh:** reload symlinked function files in r ([d66047b](https://github.com/vladdoster/dotfiles/commit/d66047b05351a5cd6051f24c02e69115c508c376))
+* **zsh:** set every option in vim modelines ([10f002c](https://github.com/vladdoster/dotfiles/commit/10f002c0e63e6222152b715bae775ac01ae6e326))
+
+
+### Features
+
+* **install:** say when chsh takes effect ([8298639](https://github.com/vladdoster/dotfiles/commit/829863940d4dbfb199337efa0fcee28f1a0dec19))
+
 # [4.74.0](https://github.com/vladdoster/dotfiles/compare/v4.73.1...v4.74.0) (2026-11-27)
 
 
