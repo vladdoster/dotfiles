@@ -125,7 +125,7 @@ _sr_vm() {
 _sr_top() {
   local pid cpu mem comm
   print -r -- "  ${c_dim}$(printf '%6s %6s %6s  %s' PID CPU MEM COMMAND)${c_rst}"
-  ps -Ao pid=,pcpu=,pmem=,comm= $1 | head -n 5 | while read -r pid cpu mem comm; do
+  command ps -Ao pid=,pcpu=,pmem=,comm= $1 | command head -n 5 | while read -r pid cpu mem comm; do
     printf '  %6s ' "$pid"
     _sr_lvl $cpu 50 90; printf '%s%5.1f%%%s ' "$REPLY" $cpu "$c_rst"
     _sr_lvl $mem 10 25; printf '%s%5.1f%%%s  ' "$REPLY" $mem "$c_rst"
@@ -152,14 +152,14 @@ print -r -- $h_title
 _sr_hdr SYSTEM
 local -A swv
 local l
-for l in ${(f)"$(sw_vers)"}; swv[${l%%:*}]=${${l#*:}##[[:space:]]#}
+for l in ${(f)"$(command sw_vers)"}; swv[${l%%:*}]=${${l#*:}##[[:space:]]#}
 _sr_kv OS "$swv[ProductName] $swv[ProductVersion] ${c_dim}($swv[BuildVersion])${c_rst}"
-_sr_kv Host "$HOST ${c_dim}($(uname -m))${c_rst}"
+_sr_kv Host "$HOST ${c_dim}($(command uname -m))${c_rst}"
 
-local boot lraw ncpu=$(sysctl -n hw.ncpu)
+local boot lraw ncpu=$(command sysctl -n hw.ncpu)
 local -i secs days hrs
 local -a load
-[[ $(sysctl -n kern.boottime) =~ 'sec = ([0-9]+)' ]] && boot=$match[1]
+[[ $(command sysctl -n kern.boottime) =~ 'sec = ([0-9]+)' ]] && boot=$match[1]
 if [[ -n $boot ]]; then
   secs=$(( EPOCHSECONDS - boot ))
   days=$(( secs / 86400 )) hrs=$(( secs % 86400 / 3600 ))
@@ -168,7 +168,7 @@ if [[ -n $boot ]]; then
   (( days >= 30 )) && warns+=("uptime ${days}d, reboot due")
 fi
 
-lraw=$(sysctl -n vm.loadavg)
+lraw=$(command sysctl -n vm.loadavg)
 load=(${=lraw//[\{\}]/})
 _sr_lvl $load[1] $(( ncpu * 0.7 )) $ncpu
 _sr_kv Load "${REPLY}${load[1]}${c_rst} $load[2] $load[3] ${c_dim}($ncpu cores)${c_rst}"
@@ -177,7 +177,7 @@ _sr_kv Load "${REPLY}${load[1]}${c_rst} $load[2] $load[3] ${c_dim}($ncpu cores)$
 # -------------------------------------------------------------- hardware
 _sr_hdr HARDWARE
 local hw chip
-hw=$(system_profiler SPHardwareDataType 2>/dev/null)
+hw=$(command system_profiler SPHardwareDataType 2>/dev/null)
 _sr_sp $hw
 chip=${sp[Chip]:-${sp[Processor Name]}}
 _sr_kv Model "${sp[Model Name]}"
@@ -201,7 +201,7 @@ _sr_bar $dpct
 _sr_kv Usage "$REPLY ${lvlcol}${dpct}%${c_rst}  $d_used of $d_total ${c_dim}($d_free free)${c_rst}"
 (( dpct >= 90 )) && warns+=("disk ${dpct}% full")
 
-smart=$(diskutil info / 2>/dev/null | awk -F': +' '/SMART Status/ { print $2; exit }')
+smart=$(command diskutil info / 2>/dev/null | command awk -F': +' '/SMART Status/ { print $2; exit }')
 case $smart in
   Verified)      _sr_kv SMART "${c_ok}${smart}${c_rst}" ;;
   ''|*Support*)  _sr_kv SMART "${c_dim}${smart:-unknown}${c_rst}" ;;
@@ -212,9 +212,9 @@ esac
 _sr_hdr MEMORY
 local vm psz=16384 sw mfree
 local -i memtotal mused mpct
-vm=$(vm_stat)
+vm=$(command vm_stat)
 [[ ${${(f)vm}[1]} =~ '([0-9]+) bytes' ]] && psz=$match[1]
-memtotal=$(sysctl -n hw.memsize)
+memtotal=$(command sysctl -n hw.memsize)
 _sr_vm $vm
 local -i pg_active=${vmp[Pages active]:-0} pg_wired=${vmp[Pages wired down]:-0}
 local -i pg_comp=${vmp[Pages occupied by compressor]:-0}
@@ -232,14 +232,14 @@ _sr_bar $mpct
 _sr_kv Usage "$REPLY ${lvlcol}${mpct}%${c_rst}  $m_used of $m_total"
 _sr_kv Detail "wired $m_wired  compressed $m_comp  available $m_avail"
 
-mfree=$(sysctl -n kern.memorystatus_level 2>/dev/null)
+mfree=$(command sysctl -n kern.memorystatus_level 2>/dev/null)
 if [[ -n $mfree ]]; then
   _sr_lvl_lo $mfree 30 15
   _sr_kv Pressure "${REPLY}${mfree}% free${c_rst}"
   (( mfree <= 15 )) && warns+=("memory pressure, ${mfree}% free")
 fi
 
-sw=$(sysctl -n vm.swapusage)
+sw=$(command sysctl -n vm.swapusage)
 if [[ $sw =~ 'total = ([0-9.]+)M +used = ([0-9.]+)M' ]]; then
   local sw_total=$match[1] sw_used=$match[2] s_used_h s_total_h
   _sr_hsize $(( sw_used * 1024 )); s_used_h=$REPLY
@@ -269,14 +269,14 @@ fi
 # --------------------------------------------------------------- battery
 _sr_hdr BATTERY
 local batt pw cycles cond cap bpct bstate brem
-batt=$(pmset -g batt)
+batt=$(command pmset -g batt)
 if [[ $batt == *InternalBattery* ]]; then
   [[ $batt =~ '([0-9]+)%; ([^;]+);' ]] && { bpct=$match[1]; bstate=$match[2] }
   [[ $batt =~ '([0-9]+:[0-9]+) remaining' ]] && brem=$match[1]
   _sr_lvl_lo $bpct 40 20
   _sr_kv Charge "${REPLY}${bpct}%${c_rst}  $bstate${brem:+, $brem left} ${c_dim}($([[ $batt == *"AC Power"* ]] && print AC || print battery))${c_rst}"
 
-  pw=$(system_profiler SPPowerDataType 2>/dev/null)
+  pw=$(command system_profiler SPPowerDataType 2>/dev/null)
   _sr_sp $pw
   cycles=${sp[Cycle Count]}
   cond=${sp[Condition]}
@@ -306,7 +306,7 @@ fi
 # --------------------------------------------------------------- thermal
 _sr_hdr THERMAL
 local th
-th=$(pmset -g therm 2>&1)
+th=$(command pmset -g therm 2>&1)
 if [[ $th == *"No thermal warning"* ]]; then
   _sr_kv Warning "${c_ok}none${c_rst}"
 else
@@ -326,7 +326,7 @@ local a
 _sr_kv Agents "${#agents} user launch agents"
 for a in ${agents[1,12]}; print -r -- "    ${c_dim}${a}${c_rst}"
 (( $#agents > 12 )) && print -r -- "    ${c_dim}+$(( $#agents - 12 )) more${c_rst}"
-_sr_kv Services "$(( $(launchctl list 2>/dev/null | wc -l) - 1 )) loaded"
+_sr_kv Services "$(( $(command launchctl list 2>/dev/null | command wc -l) - 1 )) loaded"
 
 # ------------------------------------------------------ storage hotspots
 _sr_hdr "STORAGE HOTSPOTS"
@@ -387,7 +387,7 @@ if (( $#opt_procs )); then
   _sr_bg top command top -l 2 -n 8 -o cpu -stats pid,command,cpu,threads,state
 
   _sr_hdr "PROCESS STATES"
-  ps -Ao state= | cut -c1 | sort | uniq -c | while read -r cnt pst; do
+  command ps -Ao state= | command cut -c1 | command sort | command uniq -c | while read -r cnt pst; do
     case $pst in
       Z)   col=$c_bad; warns+=("$cnt zombie processes") ;;
       U|D) col=$c_warn ;;
@@ -396,19 +396,19 @@ if (( $#opt_procs )); then
     esac
     _sr_kv "${pst}" "${col}${cnt}${c_rst}"
   done
-  _sr_kv Total "$(ps -Ao pid= | wc -l | tr -d ' ') processes"
+  _sr_kv Total "$(command ps -Ao pid= | command wc -l | command tr -d ' ') processes"
 
   _sr_hdr "THREADS TOP"
   print -r -- "  ${c_dim}$(printf '%6s %7s  %s' PID THREADS COMMAND)${c_rst}"
-  ps -M -A 2>/dev/null | awk 'NR > 1 { p = ($1 ~ /^[0-9]+$/) ? $1 : $2; c[p]++ } END { for (p in c) print c[p], p }' \
-    | sort -rn | head -n 5 | while read -r cnt pid; do
+  command ps -M -A 2>/dev/null | command awk 'NR > 1 { p = ($1 ~ /^[0-9]+$/) ? $1 : $2; c[p]++ } END { for (p in c) print c[p], p }' \
+    | command sort -rn | command head -n 5 | while read -r cnt pid; do
     _sr_lvl $cnt 100 500
-    printf '  %6s %s%7s%s  %s\n' "$pid" "$REPLY" "$cnt" "$c_rst" "$(ps -p $pid -o comm= 2>/dev/null | sed 's|.*/||')"
+    printf '  %6s %s%7s%s  %s\n' "$pid" "$REPLY" "$cnt" "$c_rst" "$(command ps -p $pid -o comm= 2>/dev/null | command sed 's|.*/||')"
   done
 
   _sr_hdr "STUCK (U/D)"
   local -i stuck=0
-  ps -Ao pid=,state=,pcpu=,comm= | while read -r pid pst cpu nm; do
+  command ps -Ao pid=,state=,pcpu=,comm= | while read -r pid pst cpu nm; do
     [[ $pst == [UD]* ]] || continue
     (( ++stuck <= 10 )) && printf '  %6s %s%-3s%s %5s%%  %s\n' "$pid" "$c_warn" "$pst" "$c_rst" "$cpu" "${nm:t}"
   done
@@ -417,14 +417,14 @@ if (( $#opt_procs )); then
   _sr_hdr IO
   print -r -- "  ${c_dim}$(printf '%7s %6s %7s' KB/t tps MB/s)${c_rst}"
   _sr_get io
-  print -r -- $REPLY | tail -n 3 | while read -r kbt tps mbs; do
+  print -r -- $REPLY | command tail -n 3 | while read -r kbt tps mbs; do
     printf '  %7s %6s %7s\n' "$kbt" "$tps" "$mbs"
   done
 
   _sr_hdr "TOP (2 samples)"
   print -r -- "  ${c_dim}$(printf '%6s %6s %5s  %-9s %s' PID CPU '#TH' STATE COMMAND)${c_rst}"
   _sr_get top
-  print -r -- $REPLY | awk '/^PID/ { n++ } n == 2 && !/^PID/ && NF' | while read -r pid rest; do
+  print -r -- $REPLY | command awk '/^PID/ { n++ } n == 2 && !/^PID/ && NF' | while read -r pid rest; do
     fields=(${=rest})
     _sr_lvl ${fields[-3]} 50 90
     printf '  %6s %s%6s%s %5s  %-9s %s\n' "$pid" "$REPLY" "${fields[-3]}" "$c_rst" "${fields[-2]}" "${fields[-1]}" "${(j: :)fields[1,-4]}"
@@ -438,7 +438,7 @@ if (( $#opt_startup )); then
   local -i shown
 
   _sr_hdr "LOGIN ITEMS"
-  if li=$(osascript -e 'tell application "System Events" to get the name of every login item' 2>&1) && [[ -n $li ]]; then
+  if li=$(command osascript -e 'tell application "System Events" to get the name of every login item' 2>&1) && [[ -n $li ]]; then
     for nm in ${(s:, :)li}; print -r -- "  $nm"
   elif [[ -z $li ]]; then
     print -r -- "  ${c_dim}none${c_rst}"
@@ -451,7 +451,7 @@ if (( $#opt_startup )); then
   _sr_hdr "GLOBAL LAUNCH DAEMONS"; _sr_plists /Library/LaunchDaemons
 
   _sr_hdr "BACKGROUND ITEMS"
-  items=(${(f)"$(sfltool dumpbtm 2>/dev/null | awk '
+  items=(${(f)"$(command sfltool dumpbtm 2>/dev/null | command awk '
     function flush() {
       if (inrec) print name "\t" dev "\t" typ "\t" disp "\t" id
       name = dev = typ = disp = id = "-"
@@ -481,7 +481,7 @@ if (( $#opt_startup )); then
   _sr_hdr "LOADED AGENTS (non-Apple)"
   print -r -- "  ${c_dim}$(printf '%6s %6s  %s' PID EXIT LABEL)${c_rst}"
   shown=0
-  launchctl list 2>/dev/null | tail -n +2 | while read -r ppid pstat lab; do
+  command launchctl list 2>/dev/null | command tail -n +2 | while read -r ppid pstat lab; do
     [[ $lab == *com.apple* ]] && continue
     (( ++shown > 20 )) && continue
     [[ $ppid == - ]] && col=$c_dim || col=$c_ok

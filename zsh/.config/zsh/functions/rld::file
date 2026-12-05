@@ -19,7 +19,7 @@ local self=$0 choice
     return 1
   fi
 
-  choice=$(print -rl -- $files | fzf)
+  choice=$(print -rl -- $files | command fzf)
 } || return 1
 
 [[ -n $choice ]] || return 1

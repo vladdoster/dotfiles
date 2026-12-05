@@ -45,7 +45,7 @@ if (( ! $+emojis[$1] )); then
 fi
 
 if (( $#opt_copy )); then
-  print -nr -- $emojis[$1] | pbcopy -pboard general || return 1
+  print -nr -- $emojis[$1] | command pbcopy -pboard general || return 1
   log::info "$0: $1 copied to clipboard"
 else
   print -nr -- $emojis[$1]

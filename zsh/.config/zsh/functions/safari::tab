@@ -5,7 +5,7 @@
 
 builtin emulate -L zsh -o EXTENDED_GLOB
 
-osascript -e 'tell application "Safari" to activate
+command osascript -e 'tell application "Safari" to activate
 tell application "System Events"
 tell process "Safari"
 click menu item "New Tab" of menu "File" of menu bar 1

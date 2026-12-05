@@ -31,6 +31,6 @@ done
 local log=zsh_start.log
 
 # -i: only an interactive shell reads .zshrc and rc.d
-zsh -ilxvc "${*:-exit}" 2>&1 | command ts -i '%.s' | command ansifilter >| $log || return 1
+command zsh -ilxvc "${*:-exit}" 2>&1 | command ts -i '%.s' | command ansifilter >| $log || return 1
 
 log::info "wrote $log"
