@@ -14,18 +14,18 @@ local -a opt_debug opt_help opt_trace
 zparseopts -D -E -F -K -- {d,-debug}=opt_debug {h,-help}=opt_help {t,-trace}=opt_trace || return 1
 
 if (( $#opt_help )); then
-    print -r -- "Usage: $0 [options]"
-    print -r -- 'Options:'
-    print -r -- '  -d, --debug        turn on execution tracing'
-    print -r -- '  -h, --help         show list of command-line options'
-    print -r -- '  -t, --trace        autoload functions with tracing'
-    return 0
+  print -r -- "Usage: $0 [options]"
+  print -r -- 'Options:'
+  print -r -- '  -d, --debug        turn on execution tracing'
+  print -r -- '  -h, --help         show list of command-line options'
+  print -r -- '  -t, --trace        autoload functions with tracing'
+  return 0
 fi
 
 if (( $#opt_debug )); then
-    local PS4='
+  local PS4='
   \n[%B+%i%b] '
-    setopt xtrace
+  setopt xtrace
 fi
 
 local -a fns=(${ZDOTDIR:-$HOME/.config/zsh}/functions/*~*.(md|zwc)(N-.:t))

@@ -17,15 +17,15 @@ zparseopts -D -F -K -- \
   || return 1
 
 if (( $#opt_help )); then
-    print -r -- "Usage: $0 [options]"
-    print -r -- 'Validate the Zsh dotfiles, then restart the shell.'
-    print -r -- 'Options:'
-    print -r -- '  -d, --debug        turn on execution tracing'
-    print -r -- '      --dry-run      validate only, skip the restart'
-    print -r -- '  -h, --help         show list of command-line options'
-    print -r -- '  -n, --no-zinit     restart without loading zinit'
-    print -r -- '  -v, --verbose      show validation output instead of discarding it'
-    return 0
+  print -r -- "Usage: $0 [options]"
+  print -r -- 'Validate the Zsh dotfiles, then restart the shell.'
+  print -r -- 'Options:'
+  print -r -- '  -d, --debug        turn on execution tracing'
+  print -r -- '      --dry-run      validate only, skip the restart'
+  print -r -- '  -h, --help         show list of command-line options'
+  print -r -- '  -n, --no-zinit     restart without loading zinit'
+  print -r -- '  -v, --verbose      show validation output instead of discarding it'
+  return 0
 fi
 
 (( $#opt_debug )) && setopt xtrace
@@ -40,21 +40,21 @@ private msg=
 msg="$(NO_ZINIT=$skip exec zsh -ilc exit 2>&1 > ${${verbose:+/dev/tty}:-/dev/null})"
 private err=$?
 if [[ err -ne 0 || -n $msg ]]; then
-    print -nu2 'Validation failed with '
-    if [[ -z $msg ]]; then
-        print -Pu2 "exit status %F{red}$err%f."
-    else
-        print -nPu2 'the following errors:\n%F{red}'
-        print -nru2 -- "$msg"
-        print -Pu2 '%f'
-    fi
-    print -u2 'Restart aborted.'
-    return err
+  print -nu2 'Validation failed with '
+  if [[ -z $msg ]]; then
+    print -Pu2 "exit status %F{red}$err%f."
+  else
+    print -nPu2 'the following errors:\n%F{red}'
+    print -nru2 -- "$msg"
+    print -Pu2 '%f'
+  fi
+  print -u2 'Restart aborted.'
+  return err
 else
-    if [[ -n $dry ]]; then
-        log::info 'Validation passed. Dry run, not restarting.'
-        return 0
-    fi
-    log::info "Restarting Zsh${skip:+ without zinit}..."
-    NO_ZINIT=$skip exec zsh -l
+  if [[ -n $dry ]]; then
+    log::info 'Validation passed. Dry run, not restarting.'
+    return 0
+  fi
+  log::info "Restarting Zsh${skip:+ without zinit}..."
+  NO_ZINIT=$skip exec zsh -l
 fi

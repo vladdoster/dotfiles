@@ -17,17 +17,17 @@ local -a opt_help opt_write opt_force
 zparseopts -D -F -K -- {h,-help}=opt_help {w,-write}=opt_write {f,-force}=opt_force || return 1
 
 if (( $#opt_help )); then
-    print -r -- "Usage: $0 [-h|--help] [-w|--write] [-f|--force] name command [args...]"
-    print -r -- 'Options:'
-    print -r -- '  -f, --force        replace an existing name or function file'
-    print -r -- '  -h, --help         show list of command-line options'
-    print -r -- '  -w, --write        also save the function in $ZDOTDIR/functions'
-    return 0
+  print -r -- "Usage: $0 [-h|--help] [-w|--write] [-f|--force] name command [args...]"
+  print -r -- 'Options:'
+  print -r -- '  -f, --force        replace an existing name or function file'
+  print -r -- '  -h, --help         show list of command-line options'
+  print -r -- '  -w, --write        also save the function in $ZDOTDIR/functions'
+  return 0
 fi
 
 if (( $# < 2 )); then
-    log::error "$0 requires a function name and a command"
-    return 1
+  log::error "$0 requires a function name and a command"
+  return 1
 fi
 
 local name=$1
@@ -38,28 +38,28 @@ local body=$cmd$'\n'"print -z -- ${(qq):-"$name "}"
 local dest=${ZDOTDIR:-$HOME/.config/zsh}/functions/$name
 
 if [[ $name == (-*|*[/[:space:]]*) ]]; then
-    log::error "$0: invalid function name: $name"
-    return 1
+  log::error "$0: invalid function name: $name"
+  return 1
 fi
 
 typeset -gA _mkrepeat_names
 
 if (( ! $#opt_force && ! $+_mkrepeat_names[$name] )) && has $name; then
-    log::error "$0: already defined: $name (use -f to replace it)"
-    return 1
+  log::error "$0: already defined: $name (use -f to replace it)"
+  return 1
 fi
 
 if (( $#opt_write && ! $#opt_force )) && [[ -e $dest ]]; then
-    log::error "$0: already exists: ${(D)dest}"
-    return 1
+  log::error "$0: already exists: ${(D)dest}"
+  return 1
 fi
 
 # zsh rejects a body with a syntax error and still returns 0.
 # Parse the body under a scratch name first.
 functions[_mkrepeat_parse]=$body
 if (( ! $+functions[_mkrepeat_parse] )); then
-    log::error "$0: syntax error in command: $*"
-    return 1
+  log::error "$0: syntax error in command: $*"
+  return 1
 fi
 unfunction _mkrepeat_parse
 
@@ -69,12 +69,12 @@ _mkrepeat_names[$name]=1
 (( $#opt_write )) || return 0
 
 local -a file=(
-    '#autoload'
-    '# vim: set et ft=zsh sw=2 sts=2 ts=2 tw=100:'
-    '#'
-    '# Made by mkrepeat. It runs the command, then fills the prompt with its name.'
-    ''
-    $body
+  '#autoload'
+  '# vim: set et ft=zsh sw=2 sts=2 ts=2 tw=100:'
+  '#'
+  '# Made by mkrepeat. It runs the command, then fills the prompt with its name.'
+  ''
+  $body
 )
 
 print -rl -- "$file[@]" >| $dest || return 1
