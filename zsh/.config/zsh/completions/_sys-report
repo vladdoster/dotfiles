@@ -8,4 +8,4 @@ _arguments -s \
   '(-p --procs)'{-p,--procs}'[Add a process deep dive]' \
   '(-s --startup)'{-s,--startup}'[Add a startup audit]'
 
-# vim: set et:ft=zsh:sw=2:st=2:ts=2:tw=100:
+# vim: set et ft=zsh sw=2 sts=2 ts=2 tw=100:
