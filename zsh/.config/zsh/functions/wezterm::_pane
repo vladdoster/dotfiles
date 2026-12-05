@@ -90,7 +90,7 @@ local current_tab=${info[1]} all_matches=${info[2]} matches=${info[3]} \
 (( matches == 0 )) && { log::error "${self}: tab '${1}' is the current tab"; return 1 }
 
 (( matches > 1 )) \
-  && log::info "Warning: ${matches} tabs match '${1}'; using tab ${target_tab}"
+  && log::warn "${self}: ${matches} tabs match '${1}'; using tab ${target_tab}"
 
 local -a split=(command wezterm cli --no-auto-start split-pane ${direction})
 
