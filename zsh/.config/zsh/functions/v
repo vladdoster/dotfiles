@@ -7,22 +7,22 @@ emulate -L zsh
 setopt typeset_silent
 zmodload zsh/zutil || return 1
 
-local -a debug help
+local -a opt_dry_run opt_help
 
 zparseopts -D -F -K -- \
-  {d,-debug}=debug \
-  {h,-help}=help \
+  {h,-help}=opt_help \
+  {n,-dry-run}=opt_dry_run \
   || return 1
 
-if (( $#help )); then
+if (( $#opt_help )); then
   print -r -- "Usage: $0 [options] [files...]"
   print -r -- 'Options:'
-  print -r -- '  -d, --debug            print the command instead of running it (dry run)'
   print -r -- '  -h, --help             show list of command-line options'
+  print -r -- '  -n, --dry-run          print the command instead of running it'
   return 0
 fi
 
-if (( $#debug )); then
+if (( $#opt_dry_run )); then
   print -r -- ${=EDITOR:-vi} "$@"
 else
   edit::file "$@"
