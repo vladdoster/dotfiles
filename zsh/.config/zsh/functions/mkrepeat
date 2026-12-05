@@ -72,7 +72,7 @@ local -a file=(
     '#autoload'
     '# vim: set et ft=zsh sw=2 sts=2 ts=2 tw=100:'
     '#'
-    "# ${name} - made by mkrepeat. It runs the command, then fills the prompt with its name."
+    '# Made by mkrepeat. It runs the command, then fills the prompt with its name.'
     ''
     $body
 )
