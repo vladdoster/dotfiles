@@ -10,4 +10,4 @@ _arguments -A '-*' \
   $name_spec \
   '*:::command:_normal'
 
-# vim: set et:ft=zsh:sw=2:st=2:ts=2:tw=100:
+# vim: set et ft=zsh sw=2 sts=2 ts=2 tw=100:

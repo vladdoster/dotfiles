@@ -1,5 +1,5 @@
 #autoload
-# vim: set et:ft=zsh:sw=2:st=2:ts=2:tw=100:
+# vim: set et ft=zsh sw=2 sts=2 ts=2 tw=100:
 #
 # Define a function to run a command and then fill the prompt with its own name.
 #
@@ -70,7 +70,7 @@ _mkrepeat_names[$name]=1
 
 local -a file=(
     '#autoload'
-    '# vim: set et:ft=zsh:sw=2:st=2:ts=2:tw=100:'
+    '# vim: set et ft=zsh sw=2 sts=2 ts=2 tw=100:'
     '#'
     "# ${name} - made by mkrepeat. It runs the command, then fills the prompt with its name."
     ''
