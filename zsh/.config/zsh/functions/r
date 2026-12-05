@@ -2,6 +2,8 @@
 # vim: set et ft=zsh sw=2 sts=2 ts=2 tw=100:
 #
 # Reload every autoloaded function from $ZDOTDIR/functions.
+#
+# This shadows the zsh builtin r; use `fc -e -` to repeat the last command.
 
 emulate -LR zsh
 setopt extendedglob
