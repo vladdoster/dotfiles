@@ -11,7 +11,7 @@ zmodload zsh/datetime || return 1
 zmodload zsh/terminfo || return 1
 zmodload zsh/zselect || return 1
 
-print -r -- '==> initialising clock'
+log::info 'initialising clock'
 
 while true; do
   print -r -- '=========='

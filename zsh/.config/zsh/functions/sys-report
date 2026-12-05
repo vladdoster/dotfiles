@@ -22,7 +22,7 @@ if (( $#opt_help )); then
     return 0
 fi
 
-[[ $OSTYPE == darwin* ]] || { print -u2 -r -- "$0: macOS only"; return 1 }
+[[ $OSTYPE == darwin* ]] || { log::error "$0: macOS only"; return 1 }
 
 (( $#opt_debug )) && setopt xtrace
 

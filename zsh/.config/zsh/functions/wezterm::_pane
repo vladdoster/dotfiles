@@ -19,8 +19,8 @@ local mode=$1 direction=$2
 integer stay=$3 list=$4
 shift 4
 
-(( !$+commands[wezterm] )) && { log::error "${self}: wezterm command not found"; return 1 }
-(( !$+commands[jq] )) && { log::error "${self}: jq command not found"; return 1 }
+(( $+commands[wezterm] )) || { log::error "${self} requires wezterm"; return 1 }
+(( $+commands[jq] )) || { log::error "${self} requires jq"; return 1 }
 
 [[ -z ${WEZTERM_PANE} ]] && {
   log::error "${self}: not inside WezTerm (WEZTERM_PANE is unset)"

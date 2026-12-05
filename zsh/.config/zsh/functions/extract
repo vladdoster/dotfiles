@@ -24,7 +24,7 @@ if [[ $1 == (-r|--remove) ]]; then
 fi
 
 if (( ! $# )); then
-  print -u2 -r -- "Usage: $0 [-h|--help] [-r|--remove] [file ...]"
+  log::error "$0 requires one or more archives"
   return 1
 fi
 
