@@ -64,10 +64,10 @@ fi
 }
 (( $#opt_debug )) && setopt xtrace
 
-# Empty array expands to nothing, so $run disappears on a real run and turns every
-# mutating line into an echo of itself under --dry-run. Avoids defining helper functions,
+# On a real run $run is `command`, so no function can shadow the tool. Under --dry-run it
+# turns every mutating line into an echo of itself. Avoids defining helper functions,
 # which would leak into the global namespace once this autoloaded function returns.
-local -a run=()
+local -a run=(command)
 (( $#opt_dry_run )) && run=(builtin print -r --)
 
 # A missing tool or unwritable file should not abort the remaining sections, but the
@@ -110,7 +110,7 @@ $run osascript -e 'tell application "System Settings" to quit' 2> /dev/null
 # assignment because `local x=$(cmd)` reports the assignment's status, never the command's,
 # so an empty result would silently yield a .GlobalPreferences..plist junk path.
 local HOST_UUID BYHOST
-HOST_UUID=$(ioreg -d2 -c IOPlatformExpertDevice | awk -F\" '/IOPlatformUUID/{print $(NF-1)}')
+HOST_UUID=$(command ioreg -d2 -c IOPlatformExpertDevice | command awk -F\" '/IOPlatformUUID/{print $(NF-1)}')
 if [[ -z ${HOST_UUID} ]]; then
   log::error "could not determine hardware UUID"
   return 1
@@ -129,7 +129,7 @@ BYHOST=${HOME}/Library/Preferences/ByHost/.GlobalPreferences.${HOST_UUID}.plist
 # Ask for the administrator password upfront, but only when a selected section needs it.
 if (( ${+do_section[sound]} || ${+do_section[privacy]} || ${+do_section[appearance]} \
   || ${+do_section[update]} || ${+do_section[touchid]} || ${+do_section[datetime]} )); then
-  (( $#opt_dry_run )) || sudo -v
+  (( $#opt_dry_run )) || command sudo -v
 fi
 
 ###############################################################################
@@ -177,7 +177,7 @@ if (( ${+do_section[touchid]} )); then
         builtin print -r -- "write ${pam_local}:"
         builtin print -l -- "${(@)pam_lines/#/  }"
       else
-        builtin print -l -- "${(@)pam_lines}" | sudo tee ${pam_local} > /dev/null \
+        builtin print -l -- "${(@)pam_lines}" | command sudo tee ${pam_local} > /dev/null \
           || { log::error "could not write ${pam_local}"; (( failures++ )) }
         (( want_reattach )) || log::info "brew install pam-reattach to get touch id inside tmux"
       fi
@@ -297,7 +297,7 @@ if (( ${+do_section[dockitems]} )); then
       builtin print -r -- \
         "defaults write com.apple.Terminal 'Window Settings' -dict-add '${profile_name}' <${term_profile}>"
     else
-      defaults write com.apple.Terminal "Window Settings" \
+      command defaults write com.apple.Terminal "Window Settings" \
         -dict-add "${profile_name}" "$(< ${term_profile})"
     fi
     $run defaults write com.apple.Terminal "Default Window Settings" -string "${profile_name}"
@@ -372,9 +372,9 @@ if (( ${+do_section[wallpaper]} )); then
     # WallpaperAgent holds this file open and flushes its own state on SIGTERM, which
     # races our write. SIGKILL gives it no shutdown handler to run; launchd respawns it
     # on demand and reads the file back.
-    killall -9 WallpaperAgent 2> /dev/null || true
-    mkdir -p -- ${wp_store}
-    cat > ${wp_index} << 'PLIST'
+    command killall -9 WallpaperAgent 2> /dev/null || true
+    command mkdir -p -- ${wp_store}
+    command cat > ${wp_index} << 'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -446,23 +446,23 @@ if (( ${+do_section[wallpaper]} )); then
 </dict>
 </plist>
 PLIST
-    plutil -convert binary1 ${wp_index} || { log::error "could not convert ${wp_index}"; (( failures++ )) }
+    command plutil -convert binary1 ${wp_index} || { log::error "could not convert ${wp_index}"; (( failures++ )) }
     # The agent owns this file: if it rejects our copy it rewrites Provider as "default"
     # with an empty Configuration, silently losing the colour. Re-reading right after the
     # write proves nothing -- it just returns our own bytes back -- so make the agent
     # actually process the file first, then look. Poll for the rewrite rather than sleeping
     # a fixed 2s, which was most of this section's wall clock while measuring nothing.
-    killall -9 WallpaperAgent 2> /dev/null || true
+    command killall -9 WallpaperAgent 2> /dev/null || true
     local -i waited=0
     while (( waited < 50 )) && ! pgrep -q WallpaperAgent; do
-      sleep 0.1
+      command sleep 0.1
       (( waited++ ))
     done
-    sleep 1   # let the respawned agent read the store before we judge the result
-    if ! plutil -p ${wp_index} 2> /dev/null | grep -q "com.apple.wallpaper.choice.color"; then
+    command sleep 1   # let the respawned agent read the store before we judge the result
+    if ! command plutil -p ${wp_index} 2> /dev/null | command grep -q "com.apple.wallpaper.choice.color"; then
       log::error "wallpaper store rejected; falling back to Solid Colors/Black.png"
       (( failures++ ))
-      osascript -e 'tell application "System Events" to tell every desktop to set picture to "/System/Library/Desktop Pictures/Solid Colors/Black.png"' \
+      command osascript -e 'tell application "System Events" to tell every desktop to set picture to "/System/Library/Desktop Pictures/Solid Colors/Black.png"' \
         || log::error "wallpaper fallback also failed"
     fi
   fi
@@ -579,7 +579,7 @@ if (( ${+do_section[cursor]} )); then
   done
   # Without this the custom colors are ignored
   $run defaults write com.apple.universalaccess cursorIsCustomized -bool true
-  (( $#opt_dry_run )) || killall cfprefsd 2> /dev/null || true
+  (( $#opt_dry_run )) || command killall cfprefsd 2> /dev/null || true
 fi
 
 ###############################################################################
@@ -826,7 +826,7 @@ if (( $#opt_dry_run )); then
 else
   local app
   for app in ${restart_apps}; do
-    killall "${app}" &> /dev/null || true
+    command killall "${app}" &> /dev/null || true
   done
   log::info "done; some changes still require a logout or restart"
 fi

@@ -15,7 +15,7 @@ if (( ! $#branches )); then
   return 1
 fi
 
-local choice=$(print -rl -- $branches | fzf-tmux -d $(( $#branches + 2 )) +m)
+local choice=$(print -rl -- $branches | command fzf-tmux -d $(( $#branches + 2 )) +m)
 
 [[ -n $choice ]] || return 1
 

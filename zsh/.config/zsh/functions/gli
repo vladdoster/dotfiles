@@ -62,7 +62,7 @@ $0 ::poll $dir 0 >/dev/null
 local pager="LESS=Rc DELTA_PAGER='less -R'"
 
 $0 ::list $dir |
-  fzf --ansi --track --delimiter '\t' --id-nth 2 --tabstop 1 \
+  command fzf --ansi --track --delimiter '\t' --id-nth 2 --tabstop 1 \
       --preview 'test -n {2} && git show --stat=$FZF_PREVIEW_COLUMNS -p --color=always {2} |
         delta --paging=never --width=$FZF_PREVIEW_COLUMNS' \
       --preview-window 'right,50%,border-left,<80(down,60%,border-top)' \

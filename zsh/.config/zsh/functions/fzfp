@@ -5,7 +5,7 @@
 
 emulate -L zsh
 
-fzf --ansi --bind '?:toggle-preview' --inline-info --reverse --tabstop=1 --preview='
+command fzf --ansi --bind '?:toggle-preview' --inline-info --reverse --tabstop=1 --preview='
   [[ $(file --mime {}) =~ binary ]] \
   && printf "%s is a binary file\n" {} \
   || highlight --style base16/nord -O ansi -l {} \
