@@ -4,7 +4,6 @@
 # Bring another tab's active pane here as a split.
 
 emulate -L zsh
-setopt typeset_silent
 zmodload zsh/zutil || return 1
 
 local -a opt_debug opt_direction opt_help opt_list
@@ -37,7 +36,5 @@ fi
   return 1
 }
 (( ${#opt_direction} )) || opt_direction=(--right)
-
-autoload -Uz wezterm::_pane
 
 wezterm::_pane bring ${opt_direction[1]} 0 ${#opt_list} "$@"

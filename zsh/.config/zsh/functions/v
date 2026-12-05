@@ -4,7 +4,6 @@
 # Open files in $EDITOR.
 
 emulate -L zsh
-setopt typeset_silent
 zmodload zsh/zutil || return 1
 
 local -a opt_dry_run opt_help
