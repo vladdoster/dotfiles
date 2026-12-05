@@ -4,6 +4,6 @@
 _arguments \
   '(- *)'{-h,--help}'[Print usage]' \
   '(-n --no-zinit)'{-n,--no-zinit}'[Restart without loading zinit]' \
-  '--debug[Trace execution with xtrace]' \
+  '(-d --debug)'{-d,--debug}'[Trace execution with xtrace]' \
   '--dry-run[Validate only, skip the restart]' \
   '(-v --verbose)'{-v,--verbose}'[Show validation output]'
