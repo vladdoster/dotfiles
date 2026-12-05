@@ -10,7 +10,6 @@
 # stay with the public functions, so each keeps its own name in messages and usage.
 
 emulate -L zsh
-setopt typeset_silent
 
 # messages name the public function the user actually called
 local self=${funcstack[2]:-$0}

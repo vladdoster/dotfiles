@@ -4,7 +4,6 @@
 # Send the current pane to another tab as a split.
 
 emulate -L zsh
-setopt typeset_silent
 zmodload zsh/zutil || return 1
 
 local -a opt_debug opt_direction opt_help opt_list opt_stay
@@ -39,7 +38,5 @@ fi
   return 1
 }
 (( ${#opt_direction} )) || opt_direction=(--right)
-
-autoload -Uz wezterm::_pane
 
 wezterm::_pane send ${opt_direction[1]} ${#opt_stay} ${#opt_list} "$@"

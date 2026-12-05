@@ -4,7 +4,7 @@
 # Reload every autoloaded function from $ZDOTDIR/functions.
 
 emulate -LR zsh
-setopt extendedglob typeset_silent
+setopt extendedglob
 
 zmodload zsh/zutil || return 1
 

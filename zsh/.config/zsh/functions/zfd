@@ -6,7 +6,7 @@
 # With no arguments, cd to the functions directory instead.
 
 emulate -LR zsh
-setopt extendedglob typeset_silent
+setopt extendedglob
 zmodload zsh/zutil || return 1
 
 local -a opt_completion opt_debug opt_help
