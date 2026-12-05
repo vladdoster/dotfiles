@@ -29,7 +29,7 @@ if (( $#opt_help )); then
   return 0
 fi
 
-(( $+commands[docker] )) || { log::error "$0: docker command not found"; return 1 }
+(( $+commands[docker] )) || { log::error "$0 requires docker"; return 1 }
 
 (( $#opt_verbose )) && docker_verbosity=plain
 

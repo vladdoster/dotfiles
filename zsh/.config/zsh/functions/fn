@@ -40,7 +40,7 @@ fi
 integer indent=$indent_arg
 
 if (( ! $# )); then
-  print -u2 -r -- "Usage: $self [-h|--help] [-c|--copy] [-x|--indent N] [function ...]"
+  log::error "$self requires one or more function names"
   return 1
 fi
 
