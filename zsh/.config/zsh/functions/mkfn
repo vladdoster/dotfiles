@@ -44,7 +44,7 @@ local -a skeleton=(
   '#autoload'
   '# vim: set et ft=zsh sw=2 sts=2 ts=2 tw=100:'
   '#'
-  "# ${1} - describe what this function does"
+  '# Describe what this function does.'
   ''
   'emulate -L zsh'
   'setopt extendedglob'
