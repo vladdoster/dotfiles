@@ -270,7 +270,8 @@ main() {
       log::error "shell: chsh needs an interactive sudo prompt"
       ((failures++))
     else
-      delegate shell chsh
+      delegate shell chsh && ((! $#opt_dry_run)) \
+        && log::info "login shell changed; \$SHELL updates only after you log out and back in"
     fi
   fi
 
