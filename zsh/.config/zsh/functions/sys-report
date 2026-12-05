@@ -11,15 +11,15 @@ local -a opt_help opt_debug opt_nocolor opt_color opt_procs opt_startup
 zparseopts -D -F -K -- {h,-help}=opt_help {d,-debug}=opt_debug {n,-no-color}=opt_nocolor {c,-color}=opt_color {p,-procs}=opt_procs {s,-startup}=opt_startup || return 1
 
 if (( $#opt_help )); then
-    print -r -- "Usage: $0 [-h|--help] [-d|--debug] [-n|--no-color] [-c|--color] [-p|--procs] [-s|--startup]"
-    print -r -- 'Options:'
-    print -r -- '  -d, --debug        turn on execution tracing'
-    print -r -- '  -h, --help         show list of command-line options'
-    print -r -- '  -c, --color        force colors, even when piped or NO_COLOR is set'
-    print -r -- '  -n, --no-color     turn off colors (also off when piped or NO_COLOR is set)'
-    print -r -- '  -p, --procs        add a process deep dive (states, threads, stuck tasks, IO)'
-    print -r -- '  -s, --startup      add a startup audit (login items, launch plists, background items)'
-    return 0
+  print -r -- "Usage: $0 [-h|--help] [-d|--debug] [-n|--no-color] [-c|--color] [-p|--procs] [-s|--startup]"
+  print -r -- 'Options:'
+  print -r -- '  -d, --debug        turn on execution tracing'
+  print -r -- '  -h, --help         show list of command-line options'
+  print -r -- '  -c, --color        force colors, even when piped or NO_COLOR is set'
+  print -r -- '  -n, --no-color     turn off colors (also off when piped or NO_COLOR is set)'
+  print -r -- '  -p, --procs        add a process deep dive (states, threads, stuck tasks, IO)'
+  print -r -- '  -s, --startup      add a startup audit (login items, launch plists, background items)'
+  return 0
 fi
 
 [[ $OSTYPE == darwin* ]] || { log::error "$0: macOS only"; return 1 }
