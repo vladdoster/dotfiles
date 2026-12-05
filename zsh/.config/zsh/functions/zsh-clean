@@ -11,18 +11,18 @@ setopt extendedglob globdots
 zmodload zsh/zutil || return 1
 zmodload -F zsh/files b:zf_rm || return 1
 
-local -a opt_help opt_debug opt_dryrun
+local -a opt_help opt_debug opt_dry_run
 zparseopts -D -E -F -K -- \
   {h,-help}=opt_help \
-  -debug=opt_debug \
-  -dryrun=opt_dryrun \
+  {d,-debug}=opt_debug \
+  -dry-run=opt_dry_run \
   || return 1
 
 if (( $#opt_help )); then
   print -r -- "Usage: $0 [options]"
   print -r -- 'Options:'
-  print -r -- '      --debug        turn on execution tracing'
-  print -r -- '      --dryrun       show files that would be deleted'
+  print -r -- '  -d, --debug        turn on execution tracing'
+  print -r -- '      --dry-run      show files that would be deleted'
   print -r -- '  -h, --help         show list of command-line options'
   return 0
 fi
@@ -37,7 +37,7 @@ if (( ! $#to_delete )); then
   return 0
 fi
 
-if (( $#opt_dryrun )); then
+if (( $#opt_dry_run )); then
   log::info "$0: would remove $#to_delete files:"
   print -rC4 -- ${to_delete:t}
   return 0
