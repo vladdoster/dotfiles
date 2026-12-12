@@ -1,3 +1,10 @@
+## [4.75.1](https://github.com/vladdoster/dotfiles/compare/v4.75.0...v4.75.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **zsh:** keep color under the W alias ([b97ac61](https://github.com/vladdoster/dotfiles/commit/b97ac6180067cd7d8de52bb52ddb5b78f96e0f77))
+
 # [4.75.0](https://github.com/vladdoster/dotfiles/compare/v4.74.0...v4.75.0) (2026-12-05)
 
 
