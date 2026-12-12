@@ -1,3 +1,10 @@
+# [4.76.0](https://github.com/vladdoster/dotfiles/compare/v4.75.1...v4.76.0) (2026-12-12)
+
+
+### Features
+
+* **zsh:** show user@host in prompt over ssh ([#105](https://github.com/vladdoster/dotfiles/issues/105)) ([960558e](https://github.com/vladdoster/dotfiles/commit/960558e2c6d028b82e7aca27399787c2a5b5fe8f))
+
 ## [4.75.1](https://github.com/vladdoster/dotfiles/compare/v4.75.0...v4.75.1) (2026-12-12)
 
 
