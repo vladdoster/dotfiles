@@ -1,3 +1,10 @@
+# [4.77.0](https://github.com/vladdoster/dotfiles/compare/v4.76.0...v4.77.0) (2026-12-12)
+
+
+### Features
+
+* **ranger:** preview images over ssh ([#106](https://github.com/vladdoster/dotfiles/issues/106)) ([17dc401](https://github.com/vladdoster/dotfiles/commit/17dc4014ea2ff276a73723a45e3e6fe77a61dbdb))
+
 # [4.76.0](https://github.com/vladdoster/dotfiles/compare/v4.75.1...v4.76.0) (2026-12-12)
 
 
