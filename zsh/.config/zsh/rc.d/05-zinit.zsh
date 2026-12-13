@@ -48,8 +48,8 @@ zi id-as for \
   @zdharma-continuum/zinit-annex-{'bin-gem-node','linkman'}
 
 zi id-as aliases for load @vladdoster/z{'sh','init'}-aliases.plugin.zsh
-# zsh-aliases defines alias zdd, which would shadow functions/zdd
-(( ${+aliases[zdd]} )) && unalias zdd
+# zsh-aliases defines aliases zdd and cfg, which would shadow functions/zdd and functions/cfg
+unalias zdd cfg 2>/dev/null
 
 zi id-as aliases for \
     from'gh-r' lbin'!' \
