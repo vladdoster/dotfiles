@@ -1,3 +1,10 @@
+# [4.78.0](https://github.com/vladdoster/dotfiles/compare/v4.77.0...v4.78.0) (2026-12-13)
+
+
+### Features
+
+* **zsh:** add cfg to open or cd below ~/.config ([#107](https://github.com/vladdoster/dotfiles/issues/107)) ([fbed3b0](https://github.com/vladdoster/dotfiles/commit/fbed3b0c660e5a83ffd0239c1dd1623663b31356))
+
 # [4.77.0](https://github.com/vladdoster/dotfiles/compare/v4.76.0...v4.77.0) (2026-12-12)
 
 
