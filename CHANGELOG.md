@@ -1,3 +1,10 @@
+# [4.79.0](https://github.com/vladdoster/dotfiles/compare/v4.78.0...v4.79.0) (2026-12-13)
+
+
+### Features
+
+* **tmux:** match WezTerm colors and add QoL settings ([#108](https://github.com/vladdoster/dotfiles/issues/108)) ([67c5092](https://github.com/vladdoster/dotfiles/commit/67c509231bd064284ddf0529b5b3482a6c81681f))
+
 # [4.78.0](https://github.com/vladdoster/dotfiles/compare/v4.77.0...v4.78.0) (2026-12-13)
 
 
