@@ -1,3 +1,10 @@
+## [4.80.2](https://github.com/vladdoster/dotfiles/compare/v4.80.1...v4.80.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* **install:** rehash after loading brew shellenv ([aaff3f0](https://github.com/vladdoster/dotfiles/commit/aaff3f02c66da6d7c2767281e42cb5e1783c868f))
+
 ## [4.80.1](https://github.com/vladdoster/dotfiles/compare/v4.80.0...v4.80.1) (2026-12-16)
 
 
