@@ -11,7 +11,8 @@ HOMEBREW_URL := https://raw.githubusercontent.com/Homebrew/install/HEAD
 NPROC = $(shell getconf _NPROCESSORS_ONLN)
 # Tracked top-level dirs only, so scratch dirs are never stowed. Docker copies the repo without .git.
 PACKAGES := $(or $(shell git -C $(CURDIR) ls-files 2>/dev/null | sed -n 's|^\([^./][^/]*\)/.*|\1|p' | sort -u),$(patsubst %/,%,$(wildcard */)))
-STOW_OPTS := --target=$(HOME)
+# Append the target so `make STOW_OPTS=--verbose=1` keeps it. Without it, stow links into ~/.config.
+override STOW_OPTS += --target=$(HOME)
 
 # Use Docker's arch names (amd64, arm64) for local image tags.
 CONTAINER_ARCH ?= $(subst aarch64,arm64,$(subst x86_64,amd64,$(shell uname -m)))
