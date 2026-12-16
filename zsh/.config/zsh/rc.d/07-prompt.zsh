@@ -19,5 +19,5 @@ zstyle ':vcs_info:git:*' actionformats '[%b|%a%u%c] '
 
 PROMPT='%B%F{cyan}%2~%f%b ${vcs_info_msg_0_}$ '
 
-# Prefix user@host over SSH
-[[ -n $SSH_CONNECTION$SSH_CLIENT$SSH_TTY ]] && PROMPT="%F{yellow}%n@%m%f $PROMPT"
+# sshd sets SSH_CONNECTION, SSH_CLIENT or SSH_TTY. Docker makes /.dockerenv in each container.
+[[ -n ${SSH_CONNECTION}${SSH_CLIENT}${SSH_TTY} || -e /.dockerenv ]] && PROMPT="%F{yellow}%n@%m%f $PROMPT"
