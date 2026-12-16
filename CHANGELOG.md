@@ -1,3 +1,13 @@
+## [4.80.1](https://github.com/vladdoster/dotfiles/compare/v4.80.0...v4.80.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **make:** keep stow target when STOW_OPTS is set ([ce6f176](https://github.com/vladdoster/dotfiles/commit/ce6f1768903305063d1cd0b345291fc3a69fb0e8))
+* **make:** keep stow target when STOW_OPTS is set ([#113](https://github.com/vladdoster/dotfiles/issues/113)) ([0bf4db7](https://github.com/vladdoster/dotfiles/commit/0bf4db74ca6e6d2ca473c27d5e62b315534e6b02))
+* **zsh:** merge SSH and Docker prompt prefixes ([4f1b2d5](https://github.com/vladdoster/dotfiles/commit/4f1b2d530bd4710a06ad93d728be53a1bf4a24db))
+* **zsh:** merge SSH and Docker prompt prefixes ([#114](https://github.com/vladdoster/dotfiles/issues/114)) ([4bfac8b](https://github.com/vladdoster/dotfiles/commit/4bfac8b868be43614ef1b1513ec8efc9758bd7b7))
+
 # [4.80.0](https://github.com/vladdoster/dotfiles/compare/v4.79.0...v4.80.0) (2026-12-16)
 
 
