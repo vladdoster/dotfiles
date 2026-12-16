@@ -20,10 +20,11 @@ CONTAINER_LABEL ?= $(shell git rev-parse --short HEAD)
 CONTAINER_NAME = vdoster/dotfiles-$(CONTAINER_ARCH)
 CONTAINER_TAG ?= $(CONTAINER_NAME):$(CONTAINER_LABEL)
 CONTAINER_TARBALL = $(notdir $(CONTAINER_NAME))-$(CONTAINER_LABEL).tar.gz
+CONTAINER_VOLUME = $(notdir $(CONTAINER_NAME))-$(CONTAINER_LABEL)-volume
 
 DOCKER_OPTS = --hostname docker-$(notdir $(CONTAINER_NAME)) \
 	--interactive \
-	--mount=source=$(notdir $(CONTAINER_NAME))-$(CONTAINER_LABEL)-volume,destination=/home
+	--mount=source=$(CONTAINER_VOLUME),destination=/home
 
 # Print each "target: ## text" line with the awk printf format in $(1).
 list-targets = grep -E '^[a-zA-Z_-]+:.*\#\# ' $(firstword $(MAKEFILE_LIST)) | sort \
@@ -106,6 +107,15 @@ docker-build: ## Build docker image
 		--pull \
 		--tag "$(CONTAINER_TAG)" \
 		.
+# Docker fills a named volume one time only. Copy the image home over the volume after each build.
+# Remove the old dotfiles copy first. Files deleted from the repo then leave the volume.
+	docker run \
+		--entrypoint sh \
+		--mount=source=$(CONTAINER_VOLUME),destination=/mnt/home \
+		--rm \
+		--user root \
+		"$(CONTAINER_TAG)" \
+		-c 'rm --force --recursive "/mnt$$HOME/.config/dotfiles" && cp --archive /home/. /mnt/home/'
 
 docker-load: ## Load docker image from tarball
 	$(info ==> loading $(CONTAINER_TAG))

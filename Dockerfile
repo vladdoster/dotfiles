@@ -2,26 +2,7 @@
 
 ARG UBUNTU_VERSION=26.04
 
-FROM ubuntu:${UBUNTU_VERSION} AS base
-
-# Keep downloaded packages so the apt cache mounts below can reuse them.
-RUN rm -f /etc/apt/apt.conf.d/docker-clean \
- && echo 'Binary::apt::APT::Keep-Downloaded-Packages "true";' >/etc/apt/apt.conf.d/keep-cache
-
-FROM base AS nvim-build
-
-ARG NVIM_VERSION=v0.12.6
-
-RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
-    --mount=type=cache,target=/var/lib/apt,sharing=locked \
-    apt-get update --quiet=2 \
- && DEBIAN_FRONTEND=noninteractive apt-get install --assume-yes --no-install-recommends --quiet=2 \
-  build-essential ca-certificates cmake curl gettext git ninja-build unzip
-
-RUN git clone --quiet --depth=1 --branch=${NVIM_VERSION} https://github.com/neovim/neovim /neovim \
- && make --directory=/neovim --jobs="$(nproc)" --silent CMAKE_BUILD_TYPE=Release CMAKE_INSTALL_PREFIX=/opt/nvim install
-
-FROM base AS runtime
+FROM ubuntu:${UBUNTU_VERSION}
 
 LABEL org.opencontainers.image.title="dotfiles"
 LABEL org.opencontainers.image.source="https://github.com/vladdoster/dotfiles"
@@ -38,37 +19,23 @@ ENV HOME=/home/${USER}
 ENV CLICOLOR=1
 ENV TERM=xterm-256color
 
+# Keep downloaded packages so the apt cache mounts below can reuse them.
+RUN rm -f /etc/apt/apt.conf.d/docker-clean \
+ && echo 'Binary::apt::APT::Keep-Downloaded-Packages "true";' >/etc/apt/apt.conf.d/keep-cache
+
+# Homebrew on Linux needs build-essential, curl, file, git and procps. install.zsh needs zsh and make.
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \
     apt-get update --quiet=2 \
  && DEBIAN_FRONTEND=noninteractive apt-get install --assume-yes --no-install-recommends --quiet=2 \
-  acl apt-utils autoconf automake \
-  bsdmainutils bsdutils build-essential bzip2 \
-  ca-certificates cmake cpanminus curl \
-  debianutils dialog \
-  eza \
-  figlet file fzf \
-  g++ gawk gcc gettext git git-delta gnupg golang gosu \
-  iproute2 \
-  jq \
-  less libevent-dev libreadline-dev libtool libtool-bin libz-dev locales lua5.4 luajit luarocks \
-  make man-db meson \
-  ncurses-base ncurses-bin ncurses-dev ncurses-term netbase npm \
-  patch pkg-config python3 python3-dev python3-pip python3-setuptools perl \
-  readline-common ripgrep ruby ruby-dev \
-  stow subversion sudo software-properties-common \
-  tar texinfo tree tzdata \
-  unzip util-linux-locales uuid-runtime \
-  wget \
-  xz-utils \
-  zsh
+  build-essential ca-certificates curl file git locales procps sudo zsh
 
 RUN sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen && \
     echo 'LANG="en_US.UTF-8"'>/etc/default/locale && \
     dpkg-reconfigure --frontend=noninteractive locales && \
     update-locale LANG=en_US.UTF-8
 
-# Passwordless sudo lets the interactive shell install packages.
+# Passwordless sudo lets the Homebrew installer and the interactive shell install packages.
 RUN groupadd --gid ${USER_ID} ${USER} \
  && useradd \
   --create-home \
@@ -84,11 +51,25 @@ RUN groupadd --gid ${USER_ID} ${USER} \
 USER ${USER}
 WORKDIR ${HOME}
 
-COPY --link --from=nvim-build --chown=${USER_ID}:${USER_ID} /opt/nvim/ ${HOME}/.local/
-COPY --link --chown=${USER_ID}:${USER_ID} . ${HOME}/.config/dotfiles/
+# BuildKit creates the parents of a cache mount as root. Create them as the user first.
+RUN mkdir -p .cache go/pkg
 
-RUN zsh --interactive --login -c 'make --directory=.config/dotfiles --jobs=1 install neovim'
- # && zsh --interactive --login -c -- '@zinit-scheduler burst'
+# Copy only the bundle inputs first. A dotfile change then reuses the cached Homebrew layer.
+COPY --link --chown=${USER_ID}:${USER_ID} install.zsh Makefile Brewfile ${HOME}/.config/dotfiles/
+# Keep download and build caches out of the image. Rebuilds reuse them.
+RUN --mount=type=cache,target=${HOME}/.cache/Homebrew,uid=${USER_ID},gid=${USER_ID} \
+    --mount=type=cache,target=${HOME}/.cache/go-build,uid=${USER_ID},gid=${USER_ID} \
+    --mount=type=cache,target=${HOME}/.cache/uv,uid=${USER_ID},gid=${USER_ID} \
+    --mount=type=cache,target=${HOME}/go/pkg/mod,uid=${USER_ID},gid=${USER_ID} \
+    zsh .config/dotfiles/install.zsh --only brew,bundle
+
+# Set PATH after the brew step. If PATH already has the prefix, `brew shellenv` prints nothing.
+# install.zsh only runs brew::env in the brew and bundle sections, so the stow step needs this.
+ENV PATH=/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:${PATH}
+
+# .dockerignore drops .git, so skip the clone section.
+COPY --link --chown=${USER_ID}:${USER_ID} . ${HOME}/.config/dotfiles/
+RUN zsh .config/dotfiles/install.zsh --only stow,extras
 
 CMD ["zsh","--login"]
 
