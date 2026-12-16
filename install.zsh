@@ -32,6 +32,9 @@ brew::env() {
   )
   (($#brew_bin)) || return 1
   eval "$(${brew_bin[1]} shellenv zsh)"
+  # shellenv prints nothing when the prefix is already on PATH.
+  # Rebuild the command table so $commands sees brew.
+  rehash
 }
 
 # delegate <label> <make-target>... -- run targets from the clone's Makefile. Exact target
