@@ -1,3 +1,15 @@
+# [4.80.0](https://github.com/vladdoster/dotfiles/compare/v4.79.0...v4.80.0) (2026-12-16)
+
+
+### Bug Fixes
+
+* **make:** stow only git-tracked packages ([cb8c0ef](https://github.com/vladdoster/dotfiles/commit/cb8c0ef2cc3764b5b93d21c34e5db629d1d84880))
+
+
+### Features
+
+* **claude:** add Claude Code stow package ([4b36187](https://github.com/vladdoster/dotfiles/commit/4b3618753c6a7d5fff4c8cf6ad536f517794d534))
+
 # [4.79.0](https://github.com/vladdoster/dotfiles/compare/v4.78.0...v4.79.0) (2026-12-13)
 
 
