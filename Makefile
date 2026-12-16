@@ -9,7 +9,8 @@ CONFIGS := hammerspoon neovim
 GH_URL := https://github.com/vladdoster
 HOMEBREW_URL := https://raw.githubusercontent.com/Homebrew/install/HEAD
 NPROC = $(shell getconf _NPROCESSORS_ONLN)
-PACKAGES := $(patsubst %/,%,$(wildcard */))
+# Tracked top-level dirs only, so scratch dirs are never stowed. Docker copies the repo without .git.
+PACKAGES := $(or $(shell git -C $(CURDIR) ls-files 2>/dev/null | sed -n 's|^\([^./][^/]*\)/.*|\1|p' | sort -u),$(patsubst %/,%,$(wildcard */)))
 STOW_OPTS := --target=$(HOME) --verbose=1
 
 # Use Docker's arch names (amd64, arm64) for local image tags.
