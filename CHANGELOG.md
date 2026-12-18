@@ -1,3 +1,10 @@
+## [4.80.5](https://github.com/vladdoster/dotfiles/compare/v4.80.4...v4.80.5) (2026-12-18)
+
+
+### Bug Fixes
+
+* **wezterm:** get the current tab from the window ([c1c4665](https://github.com/vladdoster/dotfiles/commit/c1c46650d7384b1fc051303cf9392874f9b955a3))
+
 ## [4.80.4](https://github.com/vladdoster/dotfiles/compare/v4.80.3...v4.80.4) (2026-12-18)
 
 
