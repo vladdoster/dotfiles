@@ -10,6 +10,7 @@ LABEL org.opencontainers.image.url="http://dotfiles.vdoster.com/"
 LABEL org.opencontainers.image.description="Containerized dotfiles environment"
 LABEL org.opencontainers.image.licenses="GPL-3.0-only"
 
+ARG TARGETARCH
 ARG USER
 ARG USER_ID=1001
 
@@ -57,7 +58,8 @@ RUN mkdir -p .cache go/pkg
 # Copy only the bundle inputs first. A dotfile change then reuses the cached Homebrew layer.
 COPY --link --chown=${USER_ID}:${USER_ID} install.zsh Makefile Brewfile ${HOME}/.config/dotfiles/
 # Keep download and build caches out of the image. Rebuilds reuse them.
-RUN --mount=type=cache,target=${HOME}/.cache/Homebrew,uid=${USER_ID},gid=${USER_ID} \
+# One Homebrew cache per arch: a parallel build's `brew cleanup` deletes the other's partial downloads.
+RUN --mount=type=cache,id=homebrew-${TARGETARCH},target=${HOME}/.cache/Homebrew,uid=${USER_ID},gid=${USER_ID} \
     --mount=type=cache,target=${HOME}/.cache/go-build,uid=${USER_ID},gid=${USER_ID} \
     --mount=type=cache,target=${HOME}/.cache/uv,uid=${USER_ID},gid=${USER_ID} \
     --mount=type=cache,target=${HOME}/go/pkg/mod,uid=${USER_ID},gid=${USER_ID} \
