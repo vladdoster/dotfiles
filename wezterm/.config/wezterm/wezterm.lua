@@ -8,9 +8,8 @@ require('links').setup(config)
 require('mouse').setup(config)
 
 local act = wezterm.action
-local act_callback = wezterm.action_callback
 local mux = wezterm.mux
-local equalize_tab = require('balance-panes').equalize_tab
+local balance_panes = require('balance-panes')
 local pane_move = require('pane-move')
 
 wezterm.on('gui-startup', function(cmd)
@@ -56,19 +55,8 @@ config.keys = {
   { action = pane_move.break_out, key = 't', mods = 'SUPER|SHIFT' },
   { action = pane_move.bring, key = 'b', mods = 'SUPER|SHIFT' },
   { action = pane_move.send, key = 's', mods = 'SUPER|SHIFT' },
-  {
-    action = act_callback(function(window) equalize_tab(window) end),
-    key = '=',
-    mods = 'LEADER',
-  },
-  {
-    action = act_callback(function(window, pane)
-      window:perform_action(act.CloseCurrentPane({ confirm = false }), pane)
-      equalize_tab(window)
-    end),
-    key = 'q',
-    mods = 'LEADER',
-  },
+  { action = balance_panes.equalize, key = '=', mods = 'LEADER' },
+  { action = balance_panes.close_and_equalize, key = 'q', mods = 'LEADER' },
 }
 config.window_close_confirmation = 'NeverPrompt'
 config.window_padding = { bottom = '0.1cell', left = '0.1cell', right = '0.1cell', top = '0.1cell' }

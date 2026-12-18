@@ -312,21 +312,13 @@ local function split_and_equalize(direction)
     end)
 end
 
--- Example keybindings (using Ctrl+Space as leader):
---
--- config.leader = { key = "Space", mods = "CTRL", timeout_milliseconds = 1000 }
--- config.keys = {
---     { key = "s", mods = "LEADER", action = split_and_equalize("vertical") },
---     { key = "v", mods = "LEADER", action = split_and_equalize("horizontal") },
---     { key = "=", mods = "LEADER", action = wezterm.action_callback(function(window) equalize_tab(window) end) },
---     {
---         key = "q",
---         mods = "LEADER",
---         action = wezterm.action_callback(function(window, pane)
---             window:perform_action(action.CloseCurrentPane({ confirm = false }), pane)
---             equalize_tab(window)
---         end),
---     },
--- }
-
-return { equalize_tab = equalize_tab, split_and_equalize = split_and_equalize }
+return {
+    equalize = wezterm.action_callback(function(window)
+        equalize_tab(window)
+    end),
+    close_and_equalize = wezterm.action_callback(function(window, pane)
+        window:perform_action(action.CloseCurrentPane({ confirm = false }), pane)
+        equalize_tab(window)
+    end),
+    split_and_equalize = split_and_equalize,
+}
