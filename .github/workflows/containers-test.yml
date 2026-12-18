@@ -1,0 +1,15 @@
+name: Containers test
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  containers:
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    uses: vladdoster/.github/.github/workflows/containers.yml@perf/native-arm-builds
+    secrets:
+      github-token: ${{ secrets.GITHUB_TOKEN }}
