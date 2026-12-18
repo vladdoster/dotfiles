@@ -1,3 +1,10 @@
+## [4.80.4](https://github.com/vladdoster/dotfiles/compare/v4.80.3...v4.80.4) (2026-12-18)
+
+
+### Bug Fixes
+
+* **docker:** split Homebrew cache per architecture ([8be7c41](https://github.com/vladdoster/dotfiles/commit/8be7c418e790f814d87e0f94c5802d04c5495fa6))
+
 ## [4.80.3](https://github.com/vladdoster/dotfiles/compare/v4.80.2...v4.80.3) (2026-12-18)
 
 
