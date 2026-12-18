@@ -1,3 +1,11 @@
+## [4.80.3](https://github.com/vladdoster/dotfiles/compare/v4.80.2...v4.80.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* **topgrade:** update config keys for topgrade 18 ([2e56bc2](https://github.com/vladdoster/dotfiles/commit/2e56bc24e8b7fafe59d20c1557ee180bcb0e5ec6))
+* **topgrade:** update config keys for topgrade 18 ([#116](https://github.com/vladdoster/dotfiles/issues/116)) ([bfb5997](https://github.com/vladdoster/dotfiles/commit/bfb59978df4cd68334b6ff09f451302e2240e85a))
+
 ## [4.80.2](https://github.com/vladdoster/dotfiles/compare/v4.80.1...v4.80.2) (2026-12-16)
 
 
