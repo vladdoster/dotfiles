@@ -92,7 +92,7 @@ end
 
 -- Pick any pane in another tab or window and split it into the current tab.
 M.bring = wezterm.action_callback(function(window, pane)
-  local choices = other_tab_choices(pane:tab():tab_id(), function(tab, prefix)
+  local choices = other_tab_choices(window:active_tab():tab_id(), function(tab, prefix)
     local out = {}
     for _, other in ipairs(tab:panes()) do
       table.insert(out, {
@@ -114,7 +114,7 @@ end)
 -- Move the current pane into a split in another tab, or into a new tab when
 -- no other tab exists.
 M.send = wezterm.action_callback(function(window, pane)
-  local choices = other_tab_choices(pane:tab():tab_id(), function(tab, prefix)
+  local choices = other_tab_choices(window:active_tab():tab_id(), function(tab, prefix)
     local target = tab:active_pane()
     local label = tab:get_title()
     if label == nil or label == '' then label = target:get_title() end
