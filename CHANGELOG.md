@@ -3,7 +3,6 @@
 
 ### Bug Fixes
 
-* **topgrade:** update config keys for topgrade 18 ([2e56bc2](https://github.com/vladdoster/dotfiles/commit/2e56bc24e8b7fafe59d20c1557ee180bcb0e5ec6))
 * **topgrade:** update config keys for topgrade 18 ([#116](https://github.com/vladdoster/dotfiles/issues/116)) ([bfb5997](https://github.com/vladdoster/dotfiles/commit/bfb59978df4cd68334b6ff09f451302e2240e85a))
 
 ## [4.80.2](https://github.com/vladdoster/dotfiles/compare/v4.80.1...v4.80.2) (2026-12-16)
@@ -18,9 +17,7 @@
 
 ### Bug Fixes
 
-* **make:** keep stow target when STOW_OPTS is set ([ce6f176](https://github.com/vladdoster/dotfiles/commit/ce6f1768903305063d1cd0b345291fc3a69fb0e8))
 * **make:** keep stow target when STOW_OPTS is set ([#113](https://github.com/vladdoster/dotfiles/issues/113)) ([0bf4db7](https://github.com/vladdoster/dotfiles/commit/0bf4db74ca6e6d2ca473c27d5e62b315534e6b02))
-* **zsh:** merge SSH and Docker prompt prefixes ([4f1b2d5](https://github.com/vladdoster/dotfiles/commit/4f1b2d530bd4710a06ad93d728be53a1bf4a24db))
 * **zsh:** merge SSH and Docker prompt prefixes ([#114](https://github.com/vladdoster/dotfiles/issues/114)) ([4bfac8b](https://github.com/vladdoster/dotfiles/commit/4bfac8b868be43614ef1b1513ec8efc9758bd7b7))
 
 # [4.80.0](https://github.com/vladdoster/dotfiles/compare/v4.79.0...v4.80.0) (2026-12-16)
@@ -104,11 +101,8 @@
 
 ### Bug Fixes
 
-* **ci:** answer the sudo-rs password prompt ([99eb8c6](https://github.com/vladdoster/dotfiles/commit/99eb8c6ee03ff77b1c3720ea2a6fb02b07e65126))
 * **ci:** answer the sudo-rs password prompt ([#98](https://github.com/vladdoster/dotfiles/issues/98)) ([1c714e8](https://github.com/vladdoster/dotfiles/commit/1c714e889c5d5daf42a8a773ad24531264512d19))
-* point master references at main ([689075e](https://github.com/vladdoster/dotfiles/commit/689075ee50a12f905d7e8584dd0014e506c1acfe))
 * point master references at main ([#99](https://github.com/vladdoster/dotfiles/issues/99)) ([8d08208](https://github.com/vladdoster/dotfiles/commit/8d0820804ae585554909546fe1227a59047297ac))
-* **zsh:** keep archives in extract without -r ([1a37b43](https://github.com/vladdoster/dotfiles/commit/1a37b43b692a1e31eac3d46d50efac3e3700c6ba))
 * **zsh:** keep archives in extract without -r ([#94](https://github.com/vladdoster/dotfiles/issues/94)) ([069817e](https://github.com/vladdoster/dotfiles/commit/069817ed7ce98c497c8ecb805bc7af50fd02f947))
 
 # [4.73.0](https://github.com/vladdoster/dotfiles/compare/v4.72.2...v4.73.0) (2026-11-17)
@@ -116,23 +110,16 @@
 
 ### Bug Fixes
 
-* **zsh:** correct bugs in shell functions ([0dae314](https://github.com/vladdoster/dotfiles/commit/0dae314a732dc8776e71a2c94e9c7851e3449867))
 * **zsh:** correct bugs in shell functions ([#95](https://github.com/vladdoster/dotfiles/issues/95)) ([1bc0020](https://github.com/vladdoster/dotfiles/commit/1bc0020d9bfa70bfa1fe5e6a6883891286d2ce9c))
-* **zsh:** correct completion definitions ([33d7ba1](https://github.com/vladdoster/dotfiles/commit/33d7ba11eeadffc83c4c40cbc5d322a8b1d8afa1))
 * **zsh:** correct completion definitions ([#96](https://github.com/vladdoster/dotfiles/issues/96)) ([d82c7de](https://github.com/vladdoster/dotfiles/commit/d82c7ded54ed6451d7436851c8bb5aec176b5c21))
-* **zsh:** correct dkr and docker::shell options ([a1323a3](https://github.com/vladdoster/dotfiles/commit/a1323a358f93180ea180d0b21ca694d954678777))
 * **zsh:** correct dkr and docker::shell options ([#92](https://github.com/vladdoster/dotfiles/issues/92)) ([f70a279](https://github.com/vladdoster/dotfiles/commit/f70a27936084c18371ae172c262e0e8c73e6a6a0))
-* **zsh:** correct startup and rc.d config ([450e3b5](https://github.com/vladdoster/dotfiles/commit/450e3b5207ceb87f17e481f8fd53a0b2c16f4a4c))
 * **zsh:** correct startup and rc.d config ([#97](https://github.com/vladdoster/dotfiles/issues/97)) ([1f60ade](https://github.com/vladdoster/dotfiles/commit/1f60ade4ade90074e76578d367ee5346208c81c1))
-* **zsh:** open files through edit::file ([367dc5b](https://github.com/vladdoster/dotfiles/commit/367dc5bac5e7c18d3f7c1370b90f90ec60d22046))
 * **zsh:** open files through edit::file ([#91](https://github.com/vladdoster/dotfiles/issues/91)) ([455af4c](https://github.com/vladdoster/dotfiles/commit/455af4c919f6fb7fefc6450f7b524667c8fe5d93))
-* **zsh:** report no-op prepend in add-to-path ([e816b0b](https://github.com/vladdoster/dotfiles/commit/e816b0ba66051d32f5b9ff31402a06e8e12fcc3c))
 * **zsh:** report no-op prepend in add-to-path ([#89](https://github.com/vladdoster/dotfiles/issues/89)) ([9e03d87](https://github.com/vladdoster/dotfiles/commit/9e03d874ff5401a571f230452e0da3324f28adbe))
 
 
 ### Features
 
-* **zsh:** load several completions in load-comp ([5e745fe](https://github.com/vladdoster/dotfiles/commit/5e745fe6595c757cc03ad05016b7ed5abfd06eb1))
 * **zsh:** load several completions in load-comp ([#93](https://github.com/vladdoster/dotfiles/issues/93)) ([a440aba](https://github.com/vladdoster/dotfiles/commit/a440aba97525c3ce02d67302469b4a31439f8941))
 
 ## [4.72.2](https://github.com/vladdoster/dotfiles/compare/v4.72.1...v4.72.2) (2026-11-15)
@@ -146,7 +133,6 @@
 * **zsh:** drop recexact from completion options ([3f03534](https://github.com/vladdoster/dotfiles/commit/3f0353416a6f3e62f25e6f6e6a38550c544c2751))
 * **zsh:** keep quotes in pasted $ commands ([b658e5c](https://github.com/vladdoster/dotfiles/commit/b658e5c523b5acc50d477b492d5a2f7d033edbef))
 * **zsh:** set HISTFILE unconditionally ([72a627e](https://github.com/vladdoster/dotfiles/commit/72a627e11e08eb18b4c2d597b7eb9a88b088620a))
-* **zsh:** stop reducing blanks in history ([b503cc5](https://github.com/vladdoster/dotfiles/commit/b503cc5d141fa4580db1adf8b4b9cbb642d65c7d))
 * **zsh:** stop reducing blanks in history ([#87](https://github.com/vladdoster/dotfiles/issues/87)) ([94ab555](https://github.com/vladdoster/dotfiles/commit/94ab555b4effd82b922c1d9c79f8812a4deee943))
 
 ## [4.72.1](https://github.com/vladdoster/dotfiles/compare/v4.72.0...v4.72.1) (2026-11-15)
@@ -158,7 +144,6 @@
 * **zsh:** keep sys-report match params local ([739c325](https://github.com/vladdoster/dotfiles/commit/739c325e24246fda4f16252cbc44aac52939892a)), closes [#b](https://github.com/vladdoster/dotfiles/issues/b)
 * **zsh:** keep sys-report match params local ([#79](https://github.com/vladdoster/dotfiles/issues/79)) ([a670242](https://github.com/vladdoster/dotfiles/commit/a670242c3d32df4e3905347fe63b7719fd905afd)), closes [#b](https://github.com/vladdoster/dotfiles/issues/b)
 * **zsh:** lowercase docker image names ([d7ab182](https://github.com/vladdoster/dotfiles/commit/d7ab1822cc52e903443c708d5b3ac365b1d96622))
-* **zsh:** stop dkr hiding the commands hash ([1a9caa0](https://github.com/vladdoster/dotfiles/commit/1a9caa0f43c7bb2def73d8c14def205586d5a05b))
 * **zsh:** stop dkr hiding the commands hash ([#78](https://github.com/vladdoster/dotfiles/issues/78)) ([ae9136f](https://github.com/vladdoster/dotfiles/commit/ae9136fc27822a79339fbbb7b4ae6359d83ebf35))
 
 # [4.72.0](https://github.com/vladdoster/dotfiles/compare/v4.71.1...v4.72.0) (2026-11-15)
