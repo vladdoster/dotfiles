@@ -4,17 +4,9 @@
 # Pick a dotfile with fzf and open it in $EDITOR.
 
 emulate -L zsh
-setopt extendedglob
 
-local -a files=(${DOTFILES}/(^.git/)#*(.ND))
-
-if (( ! $#files )); then
-  log::error "$0: no files below ${(D)${DOTFILES}}"
-  return 1
-fi
-
-local choice=$(print -rl -- $files | fzfp)
-
+local choice
+choice=$(dotfiles::_pick) || return 1
 [[ -n $choice ]] || return 1
 
 edit::file $choice

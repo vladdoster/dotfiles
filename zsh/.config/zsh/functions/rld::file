@@ -6,22 +6,8 @@
 # The source runs outside emulate -L, so setopt lines in the file stay in effect.
 # A typeset in the file still creates a local of this function.
 
-local self=$0 choice
-
-() {
-  emulate -L zsh
-  setopt extendedglob
-
-  local -a files=(${DOTFILES}/(^.git/)#*(.ND))
-
-  if (( ! $#files )); then
-    log::error "$self: no files below ${(D)${DOTFILES}}"
-    return 1
-  fi
-
-  choice=$(print -rl -- $files | command fzf)
-} || return 1
-
+local choice
+choice=$(dotfiles::_pick) || return 1
 [[ -n $choice ]] || return 1
 
 builtin source $choice

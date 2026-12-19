@@ -11,7 +11,7 @@ Every function here MUST have a zsh completion file in `../completions`.
 - Cover every option function parses with `zparseopts`.
 - Use `../completions/_sys-report` and `../completions/_mkrepeat` as templates.
 - Function with no options and no arguments: completion is `_message 'no arguments'`.
-- Internal helpers need no completion. Helpers: `wezterm::_pane`. List new ones here.
+- Internal helpers need no completion. Helpers: `dotfiles::_pick`, `wezterm::_pane`. List new ones here.
 - Rebuild `../functions.zwc` after adding or deleting a function.
 
 Read `../completions/AGENTS.md` before writing completion.
