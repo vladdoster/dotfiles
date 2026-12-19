@@ -37,7 +37,6 @@ else
   return 1
 fi
 
-typeset -gx DISABLE_MAGIC_FUNCTIONS=true
 MODE_CURSOR_SEARCH="#ff00ff blinking underline"
 MODE_CURSOR_VICMD="green block"
 MODE_CURSOR_VIINS="#ffff00 bar"

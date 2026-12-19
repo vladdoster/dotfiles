@@ -17,7 +17,7 @@ if (( $#opt_help )); then
   return 0
 fi
 
-local base=${ZDOTDIR:-$HOME/.config/zsh}/completions
+local base=${ZDOTDIR}/completions
 
 if (( ! $# )); then
   builtin cd -- $base

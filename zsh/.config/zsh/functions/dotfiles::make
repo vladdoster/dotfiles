@@ -5,4 +5,4 @@
 
 emulate -L zsh
 
-command make -C ${DOTFILES:-$HOME/.config/dotfiles} "$@"
+command make -C ${DOTFILES} "$@"

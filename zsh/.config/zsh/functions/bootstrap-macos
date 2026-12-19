@@ -277,7 +277,7 @@ if (( ${+do_section[dockitems]} )); then
   # missing. -dict-add parses the XML plist and preserves the nested types; `open` would
   # import it too but launches a GUI window.
   local term_profile=${XDG_CONFIG_HOME:-$HOME/.config}/macos/darwin.terminal profile_name
-  [[ -r ${term_profile} ]] || term_profile=${DOTFILES:-$HOME/.config/dotfiles}/macos/.config/macos/darwin.terminal
+  [[ -r ${term_profile} ]] || term_profile=${DOTFILES}/macos/.config/macos/darwin.terminal
   if [[ ! -r ${term_profile} ]]; then
     log::error "terminal profile not found; skipping"
     (( failures++ ))

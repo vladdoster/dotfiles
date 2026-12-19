@@ -7,4 +7,4 @@
 
 emulate -L zsh
 
-builtin cd -- ${DOTFILES:-$HOME/.config/dotfiles}/$1
+builtin cd -- ${DOTFILES}/$1

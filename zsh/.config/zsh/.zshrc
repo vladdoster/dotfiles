@@ -15,7 +15,7 @@ setopt HIST_{'EXPIRE_DUPS_FIRST','FIND_NO_DUPS','IGNORE_ALL_DUPS','VERIFY'}
 [[ -o login ]] || source ${ZDOTDIR}/.zprofile
 
 (){
-  local -A dirs=( bin "${HOME}/.local/bin" share "${HOME}/.local/share" config "${HOME}/.config" code "${HOME}/code" zsh "${ZDOTDIR:-$HOME/.config/zsh}" )
+  local -A dirs=( bin "${HOME}/.local/bin" share "${HOME}/.local/share" config "${HOME}/.config" code "${HOME}/code" zsh "${ZDOTDIR}" )
   local k v
   for k v in ${(kv)dirs}; do
     builtin hash -d "${k}"="${v}"

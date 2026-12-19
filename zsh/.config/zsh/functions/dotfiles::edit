@@ -6,10 +6,10 @@
 emulate -L zsh
 setopt extendedglob
 
-local -a files=(${DOTFILES:-$HOME/.config/dotfiles}/(^.git/)#*(.ND))
+local -a files=(${DOTFILES}/(^.git/)#*(.ND))
 
 if (( ! $#files )); then
-  log::error "$0: no files below ${(D)${DOTFILES:-$HOME/.config/dotfiles}}"
+  log::error "$0: no files below ${(D)${DOTFILES}}"
   return 1
 fi
 

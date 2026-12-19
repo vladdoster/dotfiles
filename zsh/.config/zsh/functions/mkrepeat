@@ -35,7 +35,7 @@ shift
 local cmd=$*
 [[ $cmd == *\$(\{|)([@*]|<1->|argv)* ]] || cmd+=' "$@"'
 local body=$cmd$'\n'"print -z -- ${(qq):-"$name "}"
-local dest=${ZDOTDIR:-$HOME/.config/zsh}/functions/$name
+local dest=${ZDOTDIR}/functions/$name
 
 if [[ $name == (-*|*[/[:space:]]*) ]]; then
   log::error "$0: invalid function name: $name"

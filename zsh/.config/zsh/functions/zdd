@@ -20,7 +20,7 @@ fi
 
 (( $#opt_debug )) && setopt xtrace
 
-local dest=${ZDOTDIR:-$HOME/.config/zsh}/$1
+local dest=${ZDOTDIR}/$1
 
 open::path $dest || return 1
 [[ -d $dest ]] || return 0
