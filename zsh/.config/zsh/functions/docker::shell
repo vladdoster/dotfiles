@@ -3,8 +3,8 @@
 #
 # Build a sandbox image and start a shell in it.
 #
-# With --file the image is built from that Dockerfile; otherwise an Ubuntu image is
-# offered.
+# The image comes from the dotfiles Dockerfile, built from the local checkout, or from the
+# Dockerfile given with --file.
 
 emulate -L zsh
 zmodload zsh/zutil || return 1
@@ -22,7 +22,7 @@ zparseopts -D -F -K -- \
 if (( $#opt_help )); then
   print -r -- "Usage: $0 [options]"
   print -r -- 'Options:'
-  print -r -- '  -f, --file FILE    build the image from FILE instead of offering Ubuntu'
+  print -r -- '  -f, --file FILE    build the image from FILE (default: $DOTFILES/Dockerfile)'
   print -r -- '  -h, --help         show list of command-line options'
   print -r -- '  -t, --tag TAG      image and container name (default: dev-sandbox)'
   print -r -- '  -v, --verbose      show plain docker build output'
@@ -35,82 +35,31 @@ fi
 
 # zparseopts keeps the = of --tag=NAME and --file=PATH in the value
 local -l container_tag=${opt_tag[-1]#=}
+local dockerfile=${${opt_file[-1]#=}:-$DOTFILES/Dockerfile}
+dockerfile=${dockerfile:A}
 
-# the image name comes last, so extra docker run arguments are placed before it
-local -a run_opts=(
-  --hostname $container_tag
-  --interactive
-  --mount source=$container_tag,destination=/home
-  --platform linux/x86_64
-  --tty
-)
-
-if (( $#opt_file )); then
-  local dockerfile=${${opt_file[-1]#=}:A}
-  if [[ ! -f $dockerfile ]]; then
-    log::error "$0: no such file: ${opt_file[-1]}"
-    return 1
-  fi
-  log::info "Building ${container_tag} container"
-  command docker buildx build \
-    --build-arg "USER=${USER}" \
-    --file $dockerfile \
-    --load \
-    --platform linux/x86_64 \
-    --progress=$docker_verbosity \
-    --tag ${container_tag}:latest \
-    ${dockerfile:h} || { log::error "$0: failed to build ${opt_file[-1]}"; return 1 }
-  log::info "Starting shell in ${container_tag} container"
-  command docker run $run_opts --user $USER --security-opt seccomp=unconfined ${container_tag}:latest
-  return
+if [[ ! -f $dockerfile ]]; then
+  log::error "$0: no such file: ${(D)dockerfile}"
+  return 1
 fi
 
-local REPLY
-read -q ${(%):-"?%s%F{cyan}==>%f%s Build Ubuntu container? [y/N]: "}
-print -r --
-[[ $REPLY == y ]] || return 0
-
+log::info "Building ${container_tag} container"
 command docker buildx build \
+  --build-arg "USER=${USER}" \
+  --file $dockerfile \
   --load \
   --platform linux/x86_64 \
   --progress=$docker_verbosity \
   --tag ${container_tag}:latest \
-  - <<'EOF' || { log::error "$0: failed to build ${container_tag}"; return 1 }
-  FROM amd64/ubuntu
-  ENV USER docker-user
-  ENV HOME /home/$USER
-  ENV DEBIAN_FRONTEND noninteractive
-  RUN apt-get update --quiet=2 \
-   && apt-get install --assume-yes --no-install-recommends --quiet=2 \
-      autoconf autogen automake \
-      build-essential \
-      ca-certificates cmake coreutils curl \
-      file \
-      git \
-      make \
-      openssl \
-      stow subversion sudo \
-      texinfo \
-      wget \
-      unzip \
-      zsh
-  RUN useradd \
-    --create-home \
-    --gid root --groups sudo \
-    --home-dir /home/${USER} \
-    --shell "$(which zsh)" \
-    --uid 1001 \
-    ${USER} \
-   && mkdir -p /home/${USER}/.config \
-   && echo "${USER} ALL=(ALL) NOPASSWD:ALL" >>/etc/sudoers \
-   && passwd --delete ${USER} \
-   && chown --recursive ${USER} /home/${USER}
-  USER ${USER}
-  WORKDIR ${HOME}
-  RUN git clone https://github.com/vladdoster/dotfiles.git .config/dotfiles
-  ENTRYPOINT ["zsh"]
-  CMD ["-l"]
-EOF
+  ${dockerfile:h} || { log::error "$0: failed to build ${(D)dockerfile}"; return 1 }
 
 log::info "Starting shell in ${container_tag} container"
-command docker run $run_opts ${container_tag}:latest
+command docker run \
+  --hostname $container_tag \
+  --interactive \
+  --mount source=$container_tag,destination=/home \
+  --platform linux/x86_64 \
+  --security-opt seccomp=unconfined \
+  --tty \
+  --user $USER \
+  ${container_tag}:latest
