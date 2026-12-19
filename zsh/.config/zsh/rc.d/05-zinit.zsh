@@ -43,7 +43,7 @@ MODE_CURSOR_VICMD="green block"
 MODE_CURSOR_VIINS="#ffff00 bar"
 
 zi id-as for \
-    ver'fix/binary-selection-glob' \
+    ver'c038e03bcd01cdeb2ab0a3aff69b8b33dd36337b' \
   @zdharma-continuum/zinit-annex-binary-symlink \
   @zdharma-continuum/zinit-annex-{'bin-gem-node','linkman'}
 
@@ -77,7 +77,7 @@ zi lucid id-as for \
   @softmoth/zsh-vim-mode \
     build \
     completions \
-    ver'feat/run-tests-in-parallel-support' \
+    ver'567c61d02e13ab91232e577c489c2ad4901146e4' \
   @zdharma-continuum/zunit \
     atload'bindkey "^[[A" history-substring-search-up;bindkey "^[[B" history-substring-search-down' \
   @zsh-users/zsh-history-substring-search \
