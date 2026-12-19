@@ -8,9 +8,12 @@
 emulate -L zsh
 setopt extendedglob pipefail
 
-integer remove=0
+zmodload zsh/zutil || return 1
 
-if [[ $1 == (-h|--help) ]]; then
+local -a opt_help opt_remove
+zparseopts -D -F -K -- {h,-help}=opt_help {r,-remove}=opt_remove || return 1
+
+if (( $#opt_help )); then
   print -r -- "Usage: $0 [-h|--help] [-r|--remove] <file ...>"
   print -r -- 'Options:'
   print -r -- '  -h, --help         show list of command-line options'
@@ -18,10 +21,7 @@ if [[ $1 == (-h|--help) ]]; then
   return 0
 fi
 
-if [[ $1 == (-r|--remove) ]]; then
-  remove=1
-  shift
-fi
+integer remove=$#opt_remove
 
 if (( ! $# )); then
   log::error "$0 requires one or more archives"

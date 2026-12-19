@@ -40,15 +40,12 @@ private msg=
 msg="$(NO_ZINIT=$skip exec zsh -ilc exit 2>&1 > ${${verbose:+/dev/tty}:-/dev/null})"
 private err=$?
 if [[ err -ne 0 || -n $msg ]]; then
-  print -nu2 'Validation failed with '
   if [[ -z $msg ]]; then
-    print -Pu2 "exit status %F{red}$err%f."
+    log::error "Validation failed with exit status $err."
   else
-    print -nPu2 'the following errors:\n%F{red}'
-    print -nru2 -- "$msg"
-    print -Pu2 '%f'
+    log::error $'Validation failed with the following errors:\n'"$msg"
   fi
-  print -u2 'Restart aborted.'
+  log::error 'Restart aborted.'
   return err
 else
   if [[ -n $dry ]]; then

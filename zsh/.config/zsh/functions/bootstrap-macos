@@ -52,7 +52,7 @@ builtin zparseopts -D -E -F -K -- \
 # `bootstrap-macos dock` (meaning `-o dock`) would fall through and apply all 22 sections.
 if (( $# )); then
   log::error "unexpected argument: ${1}"
-  builtin print -ru2 -- "did you mean: bootstrap-macos --only ${1}"
+  log::warn "did you mean: bootstrap-macos --only ${1}"
   return 1
 fi
 
@@ -87,14 +87,14 @@ done
 # nothing, and must fail closed rather than silently meaning "every section".
 if (( $#opt_only )) && (( ! $#want )); then
   log::error "--only given with no sections"
-  builtin print -ru2 -- "valid sections: ${(j:, :)sections}"
+  log::warn "valid sections: ${(j:, :)sections}"
   return 1
 fi
 if (( $#want )); then
   for s in $want; do
     (( ${sections[(Ie)$s]} )) || {
       log::error "unknown section: ${s}"
-      builtin print -ru2 -- "valid sections: ${(j:, :)sections}"
+      log::warn "valid sections: ${(j:, :)sections}"
       return 1
     }
     do_section[$s]=1
