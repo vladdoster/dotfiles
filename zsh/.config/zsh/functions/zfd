@@ -27,7 +27,7 @@ fi
 
 (( $#opt_debug )) && setopt xtrace
 
-local base=${ZDOTDIR:-$HOME/.config/zsh}
+local base=${ZDOTDIR}
 
 if (( ! $# )); then
   builtin cd -- $base/functions

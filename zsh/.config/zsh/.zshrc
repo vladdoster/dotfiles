@@ -6,7 +6,11 @@ setopt auto_cd extended_glob glob_dots interactive_comments prompt_subst
 SAVEHIST=200000
 HISTSIZE=$SAVEHIST
 # macOS /etc/zshrc sets HISTFILE first in non-login shells. A default-only assignment splits history.
-HISTFILE=$ZDOTDIR/zsh_history
+# Outside the checkout, so `git clean -fdx` cannot delete it.
+HISTFILE=${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history
+[[ -d ${HISTFILE:h} ]] || command mkdir -p ${HISTFILE:h}
+# one-time move from the old path
+[[ -e $HISTFILE || ! -f $ZDOTDIR/zsh_history ]] || command mv $ZDOTDIR/zsh_history $HISTFILE
 setopt {'extended','share'}_history
 setopt HIST_{'EXPIRE_DUPS_FIRST','FIND_NO_DUPS','IGNORE_ALL_DUPS','VERIFY'}
 
@@ -15,7 +19,7 @@ setopt HIST_{'EXPIRE_DUPS_FIRST','FIND_NO_DUPS','IGNORE_ALL_DUPS','VERIFY'}
 [[ -o login ]] || source ${ZDOTDIR}/.zprofile
 
 (){
-  local -A dirs=( bin "${HOME}/.local/bin" share "${HOME}/.local/share" config "${HOME}/.config" code "${HOME}/code" zsh "${ZDOTDIR:-$HOME/.config/zsh}" )
+  local -A dirs=( bin "${HOME}/.local/bin" share "${HOME}/.local/share" config "${HOME}/.config" code "${HOME}/code" zsh "${ZDOTDIR}" )
   local k v
   for k v in ${(kv)dirs}; do
     builtin hash -d "${k}"="${v}"
@@ -31,7 +35,8 @@ fi
 
 # one compinit after all plugins; cdreplay applies the compdefs zinit recorded
 autoload -Uz compinit bashcompinit
-compinit
+[[ -d ${XDG_CACHE_HOME:-$HOME/.cache}/zsh ]] || command mkdir -p ${XDG_CACHE_HOME:-$HOME/.cache}/zsh
+compinit -d ${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump
 # zsh::rld reads the exit status of `zsh -ilc exit`. An if statement keeps it 0 without zinit.
 if (( ${+functions[zinit]} )); then
   zinit cdreplay -q

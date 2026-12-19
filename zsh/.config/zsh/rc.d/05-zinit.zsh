@@ -37,7 +37,6 @@ else
   return 1
 fi
 
-typeset -gx DISABLE_MAGIC_FUNCTIONS=true
 MODE_CURSOR_SEARCH="#ff00ff blinking underline"
 MODE_CURSOR_VICMD="green block"
 MODE_CURSOR_VIINS="#ffff00 bar"
@@ -81,5 +80,5 @@ zi lucid id-as for \
   @zdharma-continuum/zunit \
     atload'bindkey "^[[A" history-substring-search-up;bindkey "^[[B" history-substring-search-down' \
   @zsh-users/zsh-history-substring-search \
-    eval'gdircolors -b LS_COLORS' \
+    eval"${commands[gdircolors]:-dircolors} -b LS_COLORS" \
   @trapd00r/LS_COLORS

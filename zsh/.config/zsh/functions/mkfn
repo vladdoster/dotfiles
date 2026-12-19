@@ -27,7 +27,7 @@ if (( ! $# )); then
   return 1
 fi
 
-local dir=${ZDOTDIR:-$HOME/.config/zsh}/functions
+local dir=${ZDOTDIR}/functions
 local dest=$dir/$1
 
 if [[ ! -d $dir ]]; then

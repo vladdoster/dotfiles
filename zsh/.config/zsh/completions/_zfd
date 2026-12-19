@@ -2,7 +2,7 @@
 # vim: set et ft=zsh sw=2 sts=2 ts=2 tw=100:
 
 local context state state_descr line
-local root=${ZDOTDIR:-$HOME/.config/zsh}
+local root=${ZDOTDIR}
 typeset -A opt_args
 
 _arguments -C -A '-*' \
