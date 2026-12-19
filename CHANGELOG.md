@@ -1,3 +1,12 @@
+## [4.80.6](https://github.com/vladdoster/dotfiles/compare/v4.80.5...v4.80.6) (2026-12-19)
+
+
+### Bug Fixes
+
+* **zinit:** use dircolors when gdircolors is absent ([906553c](https://github.com/vladdoster/dotfiles/commit/906553c0e1d07b6224caccfb2d2465e93f7bd208))
+* **zsh:** follow function conventions ([91f62d0](https://github.com/vladdoster/dotfiles/commit/91f62d03454420752360a887a058a1511ecac93a))
+* **zsh:** keep history and compdump out of the repo ([acb8deb](https://github.com/vladdoster/dotfiles/commit/acb8deb492cbc268d5d00fe5559a57fad3ab0d25))
+
 ## [4.80.5](https://github.com/vladdoster/dotfiles/compare/v4.80.4...v4.80.5) (2026-12-18)
 
 
