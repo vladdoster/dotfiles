@@ -1,9 +1,10 @@
 #autoload
 # vim: set et ft=zsh sw=2 sts=2 ts=2 tw=100:
 #
-# Remove the files zsh generates below $ZDOTDIR: compdumps, session logs and digests.
+# Remove the files zsh generates: compdumps, session logs and digests below $ZDOTDIR, and the
+# compdump in $XDG_CACHE_HOME/zsh.
 #
-# globdots is needed because the main target, .zcompdump, is a hidden file and plain
+# globdots is needed because the old target, .zcompdump, is a hidden file and plain
 # globbing skips those.
 
 emulate -L zsh
@@ -29,8 +30,11 @@ fi
 
 (( $#opt_debug )) && setopt xtrace
 
-local base=${ZDOTDIR:-$HOME/.config/zsh}
-local -a to_delete=($base/**/*.z(comp*|sh_sessions|wc)(N.) $base/.zsh_sessions/*(N.))
+local base=${ZDOTDIR}
+local -a to_delete=(
+  $base/**/*.z(comp*|sh_sessions|wc)(N.) $base/.zsh_sessions/*(N.)
+  ${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump*(N.)
+)
 
 if (( ! $#to_delete )); then
   log::info "$0: no files to clean"
