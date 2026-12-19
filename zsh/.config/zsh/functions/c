@@ -32,4 +32,4 @@ if [[ ! -d $dest ]]; then
   return 1
 fi
 
-builtin cd -- $dest && command ls -A
+goto $dest

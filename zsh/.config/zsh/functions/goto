@@ -1,0 +1,42 @@
+#autoload
+# vim: set et ft=zsh sw=2 sts=2 ts=2 tw=100:
+#
+# cd to a directory, or to a path below it, and list it.
+#
+# The short commands in rc.d/01-alias.zsh call this with a named directory from .zshrc.
+
+emulate -L zsh
+zmodload zsh/zutil || return 1
+
+local -a opt_help opt_debug
+zparseopts -D -F -K -- {h,-help}=opt_help {d,-debug}=opt_debug || return 1
+
+if (( $#opt_help )); then
+  print -r -- "Usage: $0 [-h|--help] [-d|--debug] <directory> [path]"
+  print -r -- 'Options:'
+  print -r -- '  -d, --debug        turn on execution tracing'
+  print -r -- '  -h, --help         show list of command-line options'
+  return 0
+fi
+
+(( $#opt_debug )) && setopt xtrace
+
+if (( ! $# || $# > 2 )); then
+  log::error "$0 requires a directory and at most one path below it"
+  return 1
+fi
+
+local dest=$1${2:+/$2}
+
+if [[ ! -d $dest ]]; then
+  log::error "$0: no such directory: ${(D)dest}"
+  return 1
+fi
+
+builtin cd -- $dest || return
+
+if (( $+commands[eza] )); then
+  command eza --all --classify
+else
+  command ls -AF
+fi

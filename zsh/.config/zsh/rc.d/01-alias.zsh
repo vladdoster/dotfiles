@@ -13,11 +13,6 @@ alias zcp='zmv -Cv'
 alias zln='zmv -Lv'
 alias zmv='zmv -Mv'
 
-_goto() {
-  [[ -e $1 ]] || { log::error "${1} not found"; return 1 }
-  builtin cd "$1" && { command eza --all --long 2> /dev/null || command ls -lGo }
-}
-
 if [[ ! -d "$HOME/code" ]]; then
   command mkdir -p "$HOME/code"
 fi
@@ -48,9 +43,13 @@ done
 
 alias zireset='builtin cd ${HOME}; unset _comp{_{assocs,dumpfile,options,setup},{auto,}s}; zrld'
 
-typeset -A goto_targets=(bin '~/.local/bin' dl '~/Downloads' hsd '~/.hammerspoon' xch '~/.config' xdh '~/.local/share' zcf '$ZDOTDIR/rc.d')
-for k v in ${(kv)goto_targets[@]}; do
-  builtin alias -- "$k"="_goto $v" || true
+# Short commands for the named directories in .zshrc. df shadows df(1): use `command df`.
+typeset -A goto_targets=(
+  bin '~bin' df '~dotfiles' dl '~dl' h '~' hsd '~hammerspoon' vd '~nvim' xcah '~cache'
+  xch '~config' xdah '~share' xdh '~share' xsth '~state' zcf '~zsh/rc.d' zgd '~zinit'
+)
+for k v in ${(kv)goto_targets}; do
+  builtin alias -- $k="goto $v"
 done
 unset edit_targets goto_targets k v
 
@@ -60,7 +59,7 @@ unset edit_targets goto_targets k v
 
 # claude
 alias cccfg='edit::file ~/.claude/settings.json'
-alias skills='_goto ~/.claude/skills/'
+alias skills='goto ~/.claude/skills'
 
 # wezterm
 alias wts='wezterm::send-pane'

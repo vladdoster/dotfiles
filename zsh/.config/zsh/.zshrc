@@ -18,8 +18,15 @@ setopt HIST_{'EXPIRE_DUPS_FIRST','FIND_NO_DUPS','IGNORE_ALL_DUPS','VERIFY'}
 # read; pull it in here so non-login shells get them before rc.d runs compinit
 [[ -o login ]] || source ${ZDOTDIR}/.zprofile
 
+# named directories for `cd ~name` and the short commands in rc.d/01-alias.zsh
 (){
-  local -A dirs=( bin "${HOME}/.local/bin" share "${HOME}/.local/share" config "${HOME}/.config" code "${HOME}/code" zsh "${ZDOTDIR}" )
+  local -A dirs=(
+    bin $HOME/.local/bin cache ${XDG_CACHE_HOME:-$HOME/.cache} code $HOME/code
+    config ${XDG_CONFIG_HOME:-$HOME/.config} dl $HOME/Downloads dotfiles $DOTFILES
+    hammerspoon $HOME/.hammerspoon nvim ${XDG_CONFIG_HOME:-$HOME/.config}/nvim
+    share ${XDG_DATA_HOME:-$HOME/.local/share} state ${XDG_STATE_HOME:-$HOME/.local/state}
+    zsh $ZDOTDIR
+  )
   local k v
   for k v in ${(kv)dirs}; do
     builtin hash -d "${k}"="${v}"
