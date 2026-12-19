@@ -26,11 +26,4 @@ fi
 
 local dest=${XDG_CONFIG_HOME:-$HOME/.config}/$1
 
-if [[ -f $dest ]]; then
-  edit::file -- $dest
-elif [[ -d $dest ]]; then
-  builtin cd -- $dest
-else
-  log::error "$0: no such file or directory: ${(D)dest}"
-  return 1
-fi
+open::path $dest

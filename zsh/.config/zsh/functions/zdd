@@ -22,11 +22,8 @@ fi
 
 local dest=${ZDOTDIR}/$1
 
-open::path $dest || return 1
-[[ -d $dest ]] || return 0
-
-if (( $+commands[eza] )); then
-  command eza --all --classify --color=always
+if [[ -d $dest ]]; then
+  goto $dest
 else
-  command ls -A
+  open::path $dest
 fi

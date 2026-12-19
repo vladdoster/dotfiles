@@ -1,0 +1,13 @@
+#compdef goto
+# vim: set et ft=zsh sw=2 sts=2 ts=2 tw=100:
+
+local curcontext=$curcontext state line
+
+_arguments -C -A '-*' \
+  '(- *)'{-h,--help}'[show list of command-line options]' \
+  '(-d --debug)'{-d,--debug}'[turn on execution tracing]' \
+  '1:directory:_directories' \
+  '2:path:->below'
+
+# the short aliases pass a named directory such as ~cache, so expand its tilde
+[[ $state == below ]] && _files -/ -W ${~line[1]}

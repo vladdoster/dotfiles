@@ -29,6 +29,7 @@ if [[ ! -e $ZINIT[BIN_DIR]/zinit.zsh ]]; then
     && log::info 'installed zinit' \
     || log::error 'failed to install zinit'
 fi
+builtin hash -d zinit=$ZINIT[BIN_DIR]
 unset zi_dir ZI_REPO
 if [[ -e "${ZINIT[BIN_DIR]}/zinit.zsh" ]]; then
   builtin source "${ZINIT[BIN_DIR]}/zinit.zsh"
