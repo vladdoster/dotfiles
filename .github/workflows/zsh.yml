@@ -1,0 +1,61 @@
+name: Zsh
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/zsh.yml
+      - zsh/**
+  pull_request:
+    branches:
+      - main
+    paths:
+      - .github/workflows/zsh.yml
+      - zsh/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Smoke (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install zsh
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install --yes --no-install-recommends zsh
+      - name: Check syntax of every zsh file
+        shell: zsh {0}
+        run: |
+          rc=0
+          for f in ${(f)"$(git ls-files zsh ':!:*.md' ':!:zsh/.stow-local-ignore')"}; do
+            zsh -n $f || { print -r -- "::error file=$f::zsh -n failed"; rc=1 }
+          done
+          exit $rc
+      - name: Remove group and other write from fpath dirs
+        # Without a terminal to ask, compinit aborts on the dirs compaudit flags.
+        shell: zsh {0}
+        run: |
+          fpath=($PWD/zsh/.config/zsh/{functions,completions} $fpath)
+          autoload -Uz compaudit
+          dirs=(${(f)"$(compaudit 2> /dev/null)"})
+          print -rl -- $dirs
+          (( ! $#dirs )) || sudo chmod g-w,o-w $dirs
+      - name: Start an interactive shell without zinit
+        shell: zsh {0}
+        # zsh::rld treats any stderr output as a failed startup, so CI does too.
+        run: |
+          err=$(NO_ZINIT=1 ZDOTDIR=$PWD/zsh/.config/zsh zsh -ic exit 2>&1 > /dev/null)
+          rc=$?
+          if [[ -n $err ]]; then
+            print -r -- "::error::startup wrote to stderr"
+            print -r -- $err
+          fi
+          (( rc == 0 )) && [[ -z $err ]]

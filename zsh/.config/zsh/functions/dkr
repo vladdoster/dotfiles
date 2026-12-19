@@ -5,24 +5,12 @@
 
 # Helpers are prefixed so they cannot collide with anything else in the shell.
 
-dkr::log() {
-  builtin print -r -- "${*}"
-}
-
-# colour comes from prompt escapes, so a line costs no subshell
-dkr::log-color() {
-  local color=$1
-  builtin shift
-  # the quotes matter: unquoted, the expansion ends at the brace of %F{...}
-  builtin print -r -- "${(%):-"%F{$color}"}${*}${(%):-%f}"
-}
-
 dkr::running() {
   zmodload zsh/zselect || return 1
   integer n
   for (( n = 0; n < 4; n++ )); do
     command docker system info &> /dev/null && return 0
-    dkr::log-color yellow "docker system unavailable... [retry attempt ${n}/4]"
+    log::warn "docker system unavailable... [retry attempt ${n}/4]"
     zselect -t 500
   done
   return 1
@@ -115,7 +103,7 @@ EOF
           CMD ["zsh"]
 DOCKERFILE
 )
-      dkr::log-color green "Building amd64 ${distro} container"
+      log::info "Building amd64 ${distro} container"
       command docker buildx build --load --platform linux/amd64 --progress=plain --tag zinit-minimal:latest - <<EOF
       ${dockerfile}
 EOF
@@ -224,26 +212,26 @@ EOF
           CMD ["-i"]
 DOCKERFILE
 )  ;;
-    (*) dkr::log-color red "Unsupported distribution '${distro}'"
+    (*) log::error "Unsupported distribution '${distro}'"
       return 1 ;;
   esac
-  dkr::log-color green "Building ${platform} ${distro} container"
+  log::info "Building ${platform} ${distro} container"
   command docker buildx build --build-arg DISTRO="${distro}" --build-arg PLATFORM="${platform}" --build-arg USER="user" --load --platform linux/"${platform}" --progress=plain --tag sbox-"${distro}-${platform}":latest - <<EOF
       ${dockerfile}
 EOF
 }
 dkr::sandbox_usage() {
-  dkr::log-color green "Usage:"
-  dkr::log "  dkr sandbox [options] <command>"
-  dkr::log
-  dkr::log-color green "Options:"
-  dkr::log "  -h, --help          Output this help text and exit"
-  dkr::log "  -d, --distro        Set base image linux distro"
-  dkr::log "  -p, --platform      Set target platform"
-  dkr::log
-  dkr::log-color green "Commands:"
-  dkr::log "  build             Build the development sandbox image"
-  dkr::log "  run               Run ubuntu development sandbox"
+  print -r -- "Usage:"
+  print -r -- "  dkr sandbox [options] <command>"
+  print -r --
+  print -r -- "Options:"
+  print -r -- "  -h, --help          Output this help text and exit"
+  print -r -- "  -d, --distro        Set base image linux distro"
+  print -r -- "  -p, --platform      Set target platform"
+  print -r --
+  print -r -- "Commands:"
+  print -r -- "  build             Build the development sandbox image"
+  print -r -- "  run               Run ubuntu development sandbox"
 }
 
 dkr::sandbox() {
@@ -263,7 +251,7 @@ dkr::sandbox() {
   # dispatch from a declared list, so the usage helper is not reachable as a command
   local -a subcmds=(build run)
   if (( ! ${subcmds[(Ie)$1]} )); then
-    dkr::log-color red "Command '$1' can not be found."
+    log::error "Command '$1' can not be found."
     dkr::sandbox_usage >&2
     return 1
   fi
@@ -274,12 +262,12 @@ dkr::sandbox() {
   dkr::sandbox_$1
 }
 dkr::nuke_usage() {
-  dkr::log-color green "Usage:"
-  dkr::log "  dkr nuke [options]"
-  dkr::log
-  dkr::log-color green "Options:"
-  dkr::log "  -h, --help          Output this help text and exit"
-  dkr::log "      --volumes       Also remove all docker volumes"
+  print -r -- "Usage:"
+  print -r -- "  dkr nuke [options]"
+  print -r --
+  print -r -- "Options:"
+  print -r -- "  -h, --help          Output this help text and exit"
+  print -r -- "      --volumes       Also remove all docker volumes"
 }
 
 dkr::nuke() {
@@ -292,46 +280,46 @@ dkr::nuke() {
     return 0
   fi
   if (( $# )); then
-    dkr::log-color red "Command 'nuke' takes no arguments"
+    log::error "Command 'nuke' takes no arguments"
     return 1
   fi
   dkr::running || return 1
-  dkr::log-color green 'Nuking docker...'
+  log::info 'Nuking docker...'
   local resource
   local -a resources
   for resource in container image; do
     resources=(${(f)"$(command docker $resource ls --quiet)"})
     (( $#resources )) || continue
-    dkr::log-color cyan "Removing $#resources ${resource}s..."
+    log::info "Removing $#resources ${resource}s..."
     command docker $resource rm --force -- $resources
   done
-  dkr::log-color cyan 'Pruning docker system resources...'
+  log::info 'Pruning docker system resources...'
   command docker system prune --all --force || return
   if (( $#opt_volumes )); then
     # Prune removes stopped containers first. Docker cannot remove a volume that a container uses.
     resources=(${(f)"$(command docker volume ls --quiet)"})
     (( $#resources )) || return 0
-    dkr::log-color cyan "Removing $#resources volumes..."
+    log::info "Removing $#resources volumes..."
     command docker volume rm --force -- $resources
   fi
 }
 
 dkr::usage() {
-  dkr::log
-  dkr::log-color green "Usage:"
-  dkr::log "  dkr [options] <command>"
-  dkr::log
-  dkr::log-color green "Options:"
-  dkr::log "  -h, --help          Display available options"
-  dkr::log "  -v, --version       Print version information"
-  dkr::log
-  dkr::log-color green "Commands:"
-  dkr::log "  nuke                  Remove all docker resources"
-  dkr::log "  sandbox               Run ubuntu development sandbox"
+  print -r --
+  print -r -- "Usage:"
+  print -r -- "  dkr [options] <command>"
+  print -r --
+  print -r -- "Options:"
+  print -r -- "  -h, --help          Display available options"
+  print -r -- "  -v, --version       Print version information"
+  print -r --
+  print -r -- "Commands:"
+  print -r -- "  nuke                  Remove all docker resources"
+  print -r -- "  sandbox               Run ubuntu development sandbox"
 }
 
 dkr::version() {
-  dkr::log "dkr version 0.1.0"
+  print -r -- "dkr version 0.1.0"
 }
 emulate -L zsh
 setopt extendedglob
@@ -377,7 +365,7 @@ setopt extendedglob
   local -a subcmds=(nuke sandbox)
 
   if (( ! ${subcmds[(Ie)$cmd]} )); then
-    dkr::log-color red "Command '$cmd' can not be found."
+    log::error "Command '$cmd' can not be found."
     dkr::usage >&2
     return 1
   fi

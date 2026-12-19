@@ -12,6 +12,7 @@ brew "cmake"
 brew "coreutils"
 brew "cpanminus"
 brew "dockutil" if OS.mac?
+brew "eza"
 brew "fzf", link: true
 brew "gcc"
 brew "gdbm"
