@@ -46,7 +46,7 @@ if [[ err -ne 0 || -n $msg ]]; then
     log::error $'Validation failed with the following errors:\n'"$msg"
   fi
   log::error 'Restart aborted.'
-  return err
+  return $(( err ? err : 1 ))
 else
   if [[ -n $dry ]]; then
     log::info 'Validation passed. Dry run, not restarting.'
