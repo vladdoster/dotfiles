@@ -140,7 +140,7 @@ EOF
             && chown --recursive ${USER} ${HOME}
           USER ${USER}
           WORKDIR ${HOME}
-          RUN git clone https://github.com/vladdoster/dotfiles.git .config/dotfiles
+          COPY --chown=${USER} . .config/dotfiles
           ENTRYPOINT ["zsh"]
           CMD ["-i"]
 DOCKERFILE
@@ -207,7 +207,7 @@ DOCKERFILE
               zstyle ':completion:*' range 1000:100
               setopt extendedglob promptsubst glob_dots
 EOF
-          RUN git clone https://github.com/vladdoster/dotfiles.git .config/dotfiles
+          COPY --chown=${USER} . .config/dotfiles
           ENTRYPOINT ["zsh"]
           CMD ["-i"]
 DOCKERFILE
@@ -216,7 +216,8 @@ DOCKERFILE
       return 1 ;;
   esac
   log::info "Building ${platform} ${distro} container"
-  command docker buildx build --build-arg DISTRO="${distro}" --build-arg PLATFORM="${platform}" --build-arg USER="user" --load --platform linux/"${platform}" --progress=plain --tag sbox-"${distro}-${platform}":latest - <<EOF
+  # the checkout is the build context, so the sandbox gets this working tree
+  command docker buildx build --build-arg DISTRO="${distro}" --build-arg PLATFORM="${platform}" --build-arg USER="user" --load --platform linux/"${platform}" --progress=plain --tag sbox-"${distro}-${platform}":latest --file - $DOTFILES <<EOF
       ${dockerfile}
 EOF
 }
