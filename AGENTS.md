@@ -24,7 +24,7 @@ GNU Stow packages. Each top-level dir mirrors `$HOME` (`zsh/.config/zsh` becomes
 
 ## Zsh layout (`zsh/.config/zsh`)
 
-- `rc.d/NN-*.zsh`: load in numeric order (env, alias, widget, fzf, clipboard, zinit, completion, prompt, repeat).
+- `rc.d/NN-*.zsh`: load in numeric order (env, alias, widget, fzf, clipboard, zinit, completion, prompt).
 - `functions/`: autoloaded, one file per function. Each function needs completion in `completions/`. Helpers exempt.
 - `local/` untracked. `*.zwc` gitignored.
 
@@ -32,7 +32,6 @@ GNU Stow packages. Each top-level dir mirrors `$HOME` (`zsh/.config/zsh` becomes
 
 - `git config --global` writes through stow symlink into tracked files. Machine settings go in
   `~/.config/git/config.local`.
-- Rebuild `functions.zwc` after deleting a function. Stale digest keeps serving it.
 - `zsh -f` sandbox needs `setopt extendedglob` before loading function files.
 - `Makefile` sets `SHELL` to zsh. Recipes can use zsh syntax.
 
