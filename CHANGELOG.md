@@ -1,3 +1,10 @@
+## [4.80.7](https://github.com/vladdoster/dotfiles/compare/v4.80.6...v4.80.7) (2026-12-19)
+
+
+### Bug Fixes
+
+* **zsh:** return 1 when zsh::rld aborts on stderr ([ea42f2a](https://github.com/vladdoster/dotfiles/commit/ea42f2a16d11b338060b61ad757f90fdf7a898ff))
+
 ## [4.80.6](https://github.com/vladdoster/dotfiles/compare/v4.80.5...v4.80.6) (2026-12-19)
 
 
