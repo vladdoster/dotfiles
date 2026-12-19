@@ -10,6 +10,8 @@ GNU Stow packages. Each top-level dir mirrors `$HOME` (`zsh/.config/zsh` becomes
 - `make docker-build` / `make docker-shell`: test dotfiles in container.
 - `zsh .github/tests/install.zsh`: regression checks for `install.zsh`, `Makefile`, and `Brewfile`. CI also runs
   `.github/tests/e2e.zsh`: the curl one-liner on a fresh account. It deletes Homebrew; never run it locally.
+- `.github/workflows/zsh.yml`: on `zsh/**` changes, runs `zsh -n` on every file and `NO_ZINIT=1 zsh -ic exit`. Any
+  stderr output fails it.
 
 ## Commits and PRs
 
