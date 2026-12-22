@@ -1,0 +1,125 @@
+#:schema https://yazi-rs.github.io/schemas/theme.json
+# Base16 Macintosh by Rebecca Bettencourt
+# base00 #000000  base03 #808080  base08 #dd0907  base0B #1fb714  base0E #4700a5
+# base01 #404040  base05 #c0c0c0  base09 #ff6403  base0C #02abea  base0F #90713a
+# base02 #404040  base07 #ffffff  base0A #fbf305  base0D #0000d3
+
+[mgr]
+cwd = { fg = "#02abea" }
+
+find_keyword  = { fg = "#fbf305", bold = true, italic = true, underline = true }
+find_position = { fg = "#ff6403", bg = "reset", bold = true, italic = true }
+
+marker_copied   = { fg = "#1fb714", bg = "#1fb714" }
+marker_cut      = { fg = "#dd0907", bg = "#dd0907" }
+marker_marked   = { fg = "#02abea", bg = "#02abea" }
+marker_selected = { fg = "#fbf305", bg = "#fbf305" }
+
+count_copied   = { fg = "#000000", bg = "#1fb714" }
+count_cut      = { fg = "#ffffff", bg = "#dd0907" }
+count_selected = { fg = "#000000", bg = "#fbf305" }
+
+border_style = { fg = "#404040" }
+
+[tabs]
+active    = { fg = "#ffffff", bg = "#0000d3", bold = true }
+inactive  = { fg = "#c0c0c0", bg = "#404040" }
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[mode]
+normal_main = { fg = "#ffffff", bg = "#0000d3", bold = true }
+normal_alt  = { fg = "#c0c0c0", bg = "#404040" }
+select_main = { fg = "#ffffff", bg = "#4700a5", bold = true }
+select_alt  = { fg = "#c0c0c0", bg = "#404040" }
+unset_main  = { fg = "#ffffff", bg = "#dd0907", bold = true }
+unset_alt   = { fg = "#c0c0c0", bg = "#404040" }
+
+[indicator]
+parent  = { fg = "#000000", bg = "#808080" }
+current = { fg = "#000000", bg = "#c0c0c0" }
+preview = { underline = true }
+
+[status]
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+perm_sep   = { fg = "#808080" }
+perm_type  = { fg = "#1fb714" }
+perm_read  = { fg = "#fbf305" }
+perm_write = { fg = "#dd0907" }
+perm_exec  = { fg = "#02abea" }
+
+progress_label  = { fg = "#ffffff", bold = true }
+progress_normal = { fg = "#0000d3", bg = "#404040" }
+progress_error  = { fg = "#dd0907", bg = "#404040" }
+
+[which]
+border          = { fg = "#808080" }
+cand            = { fg = "#02abea" }
+rest            = { fg = "#808080" }
+desc            = { fg = "#ff6403" }
+separator_style = { fg = "#404040" }
+
+[confirm]
+border = { fg = "#808080" }
+title  = { fg = "#ffffff" }
+
+[spot]
+border   = { fg = "#808080" }
+title    = { fg = "#ffffff" }
+tbl_col  = { fg = "#02abea" }
+tbl_cell = { fg = "#fbf305", reversed = true }
+
+[notify]
+title_info  = { fg = "#1fb714" }
+title_warn  = { fg = "#fbf305" }
+title_error = { fg = "#dd0907" }
+icon_info   = ""
+icon_warn   = ""
+icon_error  = ""
+
+[pick]
+border = { fg = "#808080" }
+active = { fg = "#ff6403", bold = true }
+
+[input]
+border = { fg = "#808080" }
+hint   = { fg = "#808080", italic = true }
+
+[cmp]
+border       = { fg = "#808080" }
+icon_file    = ""
+icon_folder  = ""
+icon_command = ""
+
+[tasks]
+border  = { fg = "#808080" }
+hovered = { fg = "#ff6403", bold = true }
+
+[help]
+border  = { fg = "#808080" }
+chord   = { fg = "#02abea" }
+hovered = { fg = "#000000", bg = "#c0c0c0", bold = true }
+
+[filetype]
+rules = [
+	{ mime = "**/image/*", fg = "#fbf305" },
+	{ mime = "**/{audio,video}/*", fg = "#ff6403" },
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#dd0907" },
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "#90713a" },
+	{ mime = "vfs/{absent,stale}", fg = "#808080" },
+	{ url = "*", is = "orphan", bg = "#dd0907" },
+	{ url = "*", is = "exec", fg = "#1fb714" },
+	{ url = "*", is = "dummy", bg = "#dd0907" },
+	{ url = "*/", is = "dummy", bg = "#dd0907" },
+	{ url = "*/", fg = "#02abea" },
+]
+
+# no icons
+[icon]
+globs = []
+dirs  = []
+files = []
+exts  = []
+conds = []

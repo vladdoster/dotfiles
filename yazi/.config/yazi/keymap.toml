@@ -1,0 +1,40 @@
+[[mgr.prepend_keymap]]
+on   = [ "d", "l" ]
+run  = "cd ~/Downloads"
+desc = "goto ~/Downloads"
+
+[[mgr.prepend_keymap]]
+on   = [ "d", "f" ]
+run  = "cd ~/.config/dotfiles"
+desc = "goto dotfiles"
+
+[[mgr.prepend_keymap]]
+on   = "+"
+run  = "plugin pan-zoom in"
+desc = "Zoom in image preview"
+
+[[mgr.prepend_keymap]]
+on   = "-"
+run  = "plugin pan-zoom out"
+desc = "Zoom out image preview"
+
+# arrows pan a zoomed image, otherwise navigate as usual
+[[mgr.prepend_keymap]]
+on   = "<Up>"
+run  = "plugin pan-zoom up"
+desc = "Pan up or previous file"
+
+[[mgr.prepend_keymap]]
+on   = "<Down>"
+run  = "plugin pan-zoom down"
+desc = "Pan down or next file"
+
+[[mgr.prepend_keymap]]
+on   = "<Left>"
+run  = "plugin pan-zoom left"
+desc = "Pan left or parent directory"
+
+[[mgr.prepend_keymap]]
+on   = "<Right>"
+run  = "plugin pan-zoom right"
+desc = "Pan right or enter directory"
