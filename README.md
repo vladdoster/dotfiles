@@ -4,30 +4,33 @@
 [![Release Version](https://img.shields.io/github/v/release/vladdoster/dotfiles)](https://github.com/vladdoster/dotfiles/releases/latest)
 ![GitHub commit activity](https://img.shields.io/github/commit-activity/m/vladdoster/dotfiles)
 
-Program configuration files are managed by GNU Stow.
+GNU Stow symlinks each top-level package directory into `$HOME`. For example, `zsh/.config/zsh` becomes `~/.config/zsh`.
 
-Supports x86_64/ARM64 vaiants of GNU Linux & macOS.
+The dotfiles support GNU/Linux and macOS on x86_64 and ARM64.
 
 ## Usage
 
-Install and set everything up, run:
+> [!WARNING]
+>
+> The default install runs `brew bundle` with `--force-cleanup --zap`. That uninstalls every Homebrew formula and cask
+> not listed in the `Brewfile`. Skip the `bundle` section with `--only clone,brew,stow` to keep them.
+
+To install everything, run:
 
 ```zsh
 /bin/zsh -c "$(curl -fsSL https://raw.githubusercontent.com/vladdoster/dotfiles/main/install.zsh)"
 ```
 
-This clones the repository to `~/.config/dotfiles`, installs Homebrew, syncs the Brewfile, and stows the configuration
-packages. Pass flags after the command substitution (the first trailing argument becomes `$0`):
+The script clones the repository to `~/.config/dotfiles`, installs Homebrew, syncs the `Brewfile`, and stows the
+packages. To pass flags, add a placeholder script name after the command substitution, because `zsh -c` assigns the
+first trailing argument to `$0`:
 
 ```zsh
 /bin/zsh -c "$(curl -fsSL https://raw.githubusercontent.com/vladdoster/dotfiles/main/install.zsh)" install.zsh --only stow --dry-run
 ```
 
-Or from a local clone:
-
-```zsh
-zsh install.zsh --help
-```
+`--only` also accepts two opt-in sections: `shell` sets zsh as the login shell, and `extras` clones the Neovim and
+Hammerspoon configurations. From a local clone, run `zsh install.zsh --help` to list every flag and section.
 
 ## Makefile targets
 
