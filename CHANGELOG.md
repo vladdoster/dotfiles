@@ -1,3 +1,18 @@
+# [4.81.0](https://github.com/vladdoster/dotfiles/compare/v4.80.7...v4.81.0) (2026-12-22)
+
+
+### Bug Fixes
+
+* **zinit:** load autosuggestions after vim mode ([c7baa90](https://github.com/vladdoster/dotfiles/commit/c7baa9093dfeb900e37472e233b4e8342319ead4))
+* **zsh:** disable the log and out suffix alias ([f65a445](https://github.com/vladdoster/dotfiles/commit/f65a4456688db6b04329b2006bea578a26893043))
+
+
+### Features
+
+* **claude:** add three writing skills ([bc23a41](https://github.com/vladdoster/dotfiles/commit/bc23a41e6eb643600f434996db45d457bc25a0c3))
+* **yazi:** add yazi configuration ([fdb65d9](https://github.com/vladdoster/dotfiles/commit/fdb65d938acc16d51ddf264655a4ef2ed7638079))
+* **zinit:** install eza from vladdoster/eza ([39d6835](https://github.com/vladdoster/dotfiles/commit/39d6835224aaa8aedbb0fc6f37818c8c5d92bf2c))
+
 ## [4.80.7](https://github.com/vladdoster/dotfiles/compare/v4.80.6...v4.80.7) (2026-12-19)
 
 
