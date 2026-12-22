@@ -28,6 +28,7 @@ brew "gnupg" if OS.mac?
 brew "go"
 brew "grep"
 brew "gzip"
+brew "imagemagick"
 brew "jq"
 brew "lua"
 brew "luarocks"
@@ -51,6 +52,7 @@ brew "unzip"
 brew "uv"
 brew "watch"
 brew "wget"
+brew "yazi"
 brew "zsh", link: true
 # == GUI ===== (Homebrew Cask is macOS-only)
 if OS.mac?

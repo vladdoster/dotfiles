@@ -1,0 +1,21 @@
+# pixels, large enough to fill a retina preview pane
+[preview]
+max_width  = 2400
+max_height = 2400
+
+# fall back to the system player when vlc is missing
+[opener]
+vlc = [
+	{ run = "open -a VLC %s 2>/dev/null || open %s", desc = "VLC", for = "macos" },
+	{ run = "command -v vlc >/dev/null && vlc %s || xdg-open %s1", desc = "VLC", for = "linux", orphan = true },
+]
+
+[open]
+prepend_rules = [
+	{ mime = "video/*", use = [ "vlc", "play", "reveal" ] },
+]
+
+[plugin]
+prepend_previewers = [
+	{ mime = "image/{jpeg,png,webp,gif,bmp,tiff}", run = "pan-zoom" },
+]
