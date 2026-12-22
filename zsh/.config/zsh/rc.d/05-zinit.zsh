@@ -60,12 +60,11 @@ zi id-as aliases for \
 zi from'gh-r' lbin'!' lman id-as for @JohnnyMorganz/StyLua
 
 zi id-as for @NICHOLAS85/z-a-eval
+# zsh-autosuggestions loads after zsh-vim-mode, which binds ^_ to undo.
 zi lucid id-as for \
     as"completion" \
     id-as'claude-code-completion' \
   @wbingli/zsh-claudecode-completion \
-    atinit"bindkey '^_' autosuggest-execute;bindkey '^ ' autosuggest-accept;" \
-  @zsh-users/zsh-autosuggestions \
     from'gh-r' \
     lbin'!' \
     eval'zsh-patina activate' \
@@ -75,6 +74,8 @@ zi lucid id-as for \
     atinit'bindkey -M vicmd "^v" edit-command-line' \
     compile \
   @softmoth/zsh-vim-mode \
+    atinit"bindkey '^_' autosuggest-execute;bindkey '^ ' autosuggest-accept;" \
+  @zsh-users/zsh-autosuggestions \
     build \
     completions \
     ver'567c61d02e13ab91232e577c489c2ad4901146e4' \
