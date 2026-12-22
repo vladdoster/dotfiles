@@ -57,7 +57,9 @@ zi id-as aliases for \
     nocompile atload"!(){ setopt no_aliases; alias l='eza -blF';alias la='eza -abghilmu';alias ll='eza -al';alias ls='eza --git --group-directories-first';}" \
   @zdharma-continuum/null
 
-zi from'gh-r' lbin'!' lman id-as for @JohnnyMorganz/StyLua
+zi from'gh-r' lbin'!' lman id-as for \
+  @JohnnyMorganz/StyLua \
+  @vladdoster/eza
 
 zi id-as for @NICHOLAS85/z-a-eval
 zi lucid id-as for \
