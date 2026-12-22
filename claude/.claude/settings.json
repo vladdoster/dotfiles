@@ -4,6 +4,29 @@
     "type": "command",
     "command": "bash ~/.claude/statusline-command.sh"
   },
+  "enabledPlugins": {
+    "cc-plugin-telemetry@builtin": false,
+    "cc-plugin-buddy@builtin": false,
+    "cc-plugin-tips@builtin": false,
+    "cc-plugin-verbs@builtin": false,
+    "cc-plugin-easel@builtin": false,
+    "cc-plugin-example-prompts@builtin": false,
+    "cc-plugin-title-mark@builtin": false,
+    "cc-plugin-plugin-authoring@builtin": false,
+    "cc-plugin-flag-gate@builtin": false,
+    "system-design-skills@synced": false,
+    "data@synced": false,
+    "claude-md-management@anthropic-plugin-directory": true,
+    "ponytail@ponytail": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    }
+  },
   "spinnerTipsEnabled": false,
   "clawdFileProgressEnabled": false,
   "modelSettings": {
@@ -51,5 +74,6 @@
   "autoContinueAtUsageLimit": false,
   "remoteControlAtStartup": false,
   "agentPushNotifEnabled": false,
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "skipDangerousModePermissionPrompt": true
 }
