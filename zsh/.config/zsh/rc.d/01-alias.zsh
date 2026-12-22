@@ -7,7 +7,7 @@ alias W='FORCE_COLOR=1 command watch --color --'
 alias -s gz='gzip -l'
 # no js: a suffix alias also catches executable scripts, which would page instead of run
 alias -s {css,gradle,html,json,md,patch,properties,txt,xml,yml}=${PAGER:-less}
-alias -s {log,out}='tail -F'
+# alias -s {log,out}='tail -F'
 alias S='sort --unique'
 alias zcp='zmv -Cv'
 alias zln='zmv -Lv'
