@@ -13,9 +13,10 @@ typeset -A ZINIT=(
   HOME_DIR "${zi_dir}" BIN_DIR "${zi_dir}/zinit.git"
   COMPLETIONS_DIR "${zi_dir}/completions" PLUGINS_DIR "${zi_dir}/plugins"
   SNIPPETS_DIR "${zi_dir}/snippets" ZPFX "${zi_dir}/polaris"
-  SRC 'zdharma-continuum'
-  # BRANCH 'fork/tmp' FORK 'vdoster' DEBUG 'true'
+  SRC 'zdharma-continuum' DEBUG ''
 )
+
+  # BRANCH 'fork/tmp' FORK 'vdoster' )
 typeset ZI_REPO="${ZINIT[FORK]:-${ZINIT[SRC]}}/${ZINIT[REPO]:-zinit}"
 if [[ ! -e $ZINIT[BIN_DIR]/zinit.zsh ]]; then
   log::info "cloning ${ZI_REPO} to ${(D)ZINIT[BIN_DIR]}"
