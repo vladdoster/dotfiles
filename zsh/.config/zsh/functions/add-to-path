@@ -72,7 +72,11 @@ else
 fi
 
 for dir in $dirs; do
-  log::info "$0: $verb $dir"
+  if (( ${have[(Ie)$dir]} )); then
+    log::info "$0: moved to the front of PATH: $dir"
+  else
+    log::info "$0: $verb $dir"
+  fi
 done
 
 return $stat
