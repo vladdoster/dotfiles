@@ -1,9 +1,13 @@
 #autoload
 # vim: set et ft=zsh sw=2 sts=2 ts=2 tw=100:
 #
-# Add one or more directories to $PATH.
+# Add one or more directories to $PATH in the current shell.
 #
-# PATH entries match as absolute paths. A trailing slash names the same directory.
+# Directories keep their argument order. They go to the end of PATH, or to the front with
+# --prepend. A directory already in PATH stays in place, unless --prepend moves it to the front.
+#
+# Arguments become absolute paths, so ~/go/bin/ matches an existing ~/go/bin entry. An argument
+# that is not a directory is skipped. The function still adds the rest, then returns 1.
 
 emulate -L zsh
 setopt extendedglob
@@ -23,7 +27,7 @@ if (( $#opt_help )); then
   print -r -- 'Options:'
   print -r -- '  -d, --debug        turn on execution tracing'
   print -r -- '  -h, --help         show list of command-line options'
-  print -r -- '  -p, --prepend      prepend each directory to $PATH'
+  print -r -- '  -p, --prepend      add directories to the front of $PATH (default: the end)'
   return 0
 fi
 
