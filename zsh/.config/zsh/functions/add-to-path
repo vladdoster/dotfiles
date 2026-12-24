@@ -15,6 +15,8 @@ builtin zparseopts -D -F -E -K -- \
   {d,-debug}=opt_debug \
   {p,-prepend}=opt_prepend \
   || return 1
+# With -E, zparseopts stops at -- but leaves it in the arguments.
+argv[(ie)--]=()
 
 if (( $#opt_help )); then
   print -r -- "Usage: $0 [options] <directory>..."
