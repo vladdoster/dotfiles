@@ -1,3 +1,11 @@
+## [4.81.1](https://github.com/vladdoster/dotfiles/compare/v4.81.0...v4.81.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **zsh:** accept -- in add-to-path ([c3edb43](https://github.com/vladdoster/dotfiles/commit/c3edb43cf4983edcba741c71d50bdbdf4986852a))
+* **zsh:** report moved dirs in add-to-path ([690cdf8](https://github.com/vladdoster/dotfiles/commit/690cdf892766eb775256c092063ed04331b3b003))
+
 # [4.81.0](https://github.com/vladdoster/dotfiles/compare/v4.80.7...v4.81.0) (2026-12-22)
 
 
